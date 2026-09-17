@@ -7,7 +7,9 @@
  * @param {string} selector element to use for display
  */
 function greet(name, selector) {
-  // TODO: Implement this function
+  let greeting = document.querySelector(selector);
+  greeting.textContent = `Hello, ${name}`;
+
 }
 
 /**
@@ -17,7 +19,15 @@ function greet(name, selector) {
  * @return {boolean} result of the check
  */
 function isPrime(number) {
-  // TODO: Implement this function
+  if (number <= 1) return false;
+  if (number === 2) return true;
+  if (number % 2 === 0) return false;
+  const boundary = Math.sqrt(number);
+  for (let i = 3; i <= boundary; i += 2) {
+    if (number % i === 0) return false;
+  }
+
+  return true;
 }
 
 /**
@@ -27,7 +37,11 @@ function isPrime(number) {
  * @param {string} selector element to use for display
  */
 function printNumberInfo(number, selector) {
-  // TODO: Implement this function
+  if (isPrime(number)) {
+    document.querySelector(selector).textContent = `${number} is a prime number`;
+  } else {
+    document.querySelector(selector).textContent = `${number} is not a prime number`;
+  }
 }
 
 /**
@@ -37,7 +51,18 @@ function printNumberInfo(number, selector) {
  * @return {number[]} an array of `number` prime numbers
  */
 function getNPrimes(number) {
-  // TODO: Implement this function
+  const count = Math.max(0, Math.floor(number));
+  const primes = [];
+  let candidate = 2;
+
+  while (primes.length < count) {
+    if (isPrime(candidate)) {
+      primes.push(candidate);
+    }
+    candidate++;
+  }
+
+  return primes;
 }
 
 /**
@@ -47,8 +72,29 @@ function getNPrimes(number) {
  * @param {string} selector element to use for display
  */
 function printNPrimes(number, selector) {
-  // TODO: Implement this function
+  let nPrimes = getNPrimes(number);
+  let table = document.querySelector(selector);
+  let thead = table.querySelector("thead");
+  let tbody = table.querySelector("tbody");
+
+  let headerRow = thead.insertRow();
+
+  for (let i = 1; i <= 10; i++) {
+    let cell = document.createElement("th");
+    cell.textContent = i;
+    headerRow.appendChild(cell);
+  }
+
+  for (let i = 0; i < nPrimes.length; i++) {
+    if (i % 10 === 0) {
+      var row = tbody.insertRow();
+    }
+
+    let cell = row.insertCell();
+    cell.textContent = nPrimes[i];
+  }
 }
+
 
 /**
  * Display warning about missing URL query parameters
@@ -57,21 +103,42 @@ function printNPrimes(number, selector) {
  * @param {string} selector element to use for display
  */
 function displayWarnings(urlParams, selector) {
-  // TODO: Implement this function
+  let name = urlParams.get("name");
+  let number = urlParams.get("number");
+  let warnings = document.querySelector(selector);
+
+  if (name === null) {
+    warnings.innerHTML = "You did not provide any name, using student";
+    name = "student";
+    warnings.hidden = false;
+  }
+
+  if (number === null) {
+    warnings.innerHTML += "<br>You did not provide any number, using 330";
+    number = 330;
+    warnings.hidden = false;
+  }
+
+  return { name, number };
 }
 
 window.onload = function () {
-  // TODO: Initialize the following variables
-  let urlParams = "";
-  let name = "";
-  let number = "";
-  this.displayWarnings(urlParams, "#warnings");
+  const urlParams = new URLSearchParams(window.location.search);
+  let name = urlParams.get("name");
+  let number = urlParams.get("number");
+
+  const updatedValues = displayWarnings(urlParams, "#warnings");
+
+  if (name === null) name = updatedValues.name;
+  if (number === null) number = updatedValues.number;
+
   greet(name, "#greeting");
-  printNumberInfo(number, "#numberInfo");
-  printNPrimes(number, "table#nPrimes");
+  printNumberInfo(Number(number), "#numberInfo");
+  printNPrimes(Number(number), "table#nPrimes");
 };
 
 document.addEventListener("DOMContentLoaded", () => {
+  console.log("DOM fully loaded and parsed");
   (document.querySelectorAll(".notification .delete") || []).forEach(
     ($delete) => {
       const $notification = $delete.parentNode;

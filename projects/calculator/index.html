@@ -8,25 +8,29 @@
 
   <body>
     <div class="container">
-      <main>
-        <span id="result">&nbsp;</span>
-        <button id="btn0" onclick="enterDigit(0)">0</button>
-        <button id="btn1" onclick="enterDigit(1)">1</button>
-        <button id="btn2" onclick="enterDigit(2)">2</button>
-        <button id="btn3" onclick="enterDigit(3)">3</button>
-        <button id="btn4" onclick="enterDigit(4)">4</button>
-        <button id="btn5" onclick="enterDigit(5)">5</button>
-        <button id="btn6" onclick="enterDigit(6)">6</button>
-        <button id="btn7" onclick="enterDigit(7)">7</button>
-        <button id="btn8" onclick="enterDigit(8)">8</button>
-        <button id="btn9" onclick="enterDigit(9)">9</button>
-        <button id="btnSum" onclick="enterOp('+')">+</button>
-        <button id="btnSub" onclick="enterOp('-')">-</button>
-        <button id="btnMul" onclick="enterOp('*')">*</button>
-        <button id="btnDiv" onclick="enterOp('/')">/</button>
-        <button id="btnEql" onclick="eval_expr()">=</button>
-        <button id="btnClr" onclick="clear_screen()">C</button>
-        <button id="btnDot" onclick="enterDigit('.')">.</button>
+      <main class="grid">
+        <span class="output">Calculator</span>
+        <span id="result" class="output">&nbsp;</span>
+        <button id="btnEql" onclick="eval_expr()" class="tag is-danger big">=</button>
+        <button id="btnClr" onclick="clear_screen()" class="tag is-danger big">C</button>
+
+        <button id="btn1" onclick="enterDigit(1)" class="tag is-white">1</button>
+        <button id="btn2" onclick="enterDigit(2)" class="tag is-white">2</button>
+        <button id="btn3" onclick="enterDigit(3)" class="tag is-white">3</button>
+        <button id="btnSum" onclick="enterOp(' + ')" class="tag is-primary">+</button>
+        <button id="btn4" onclick="enterDigit(4)" class="tag is-white">4</button>
+        <button id="btn5" onclick="enterDigit(5)" class="tag is-white">5</button>
+        <button id="btn6" onclick="enterDigit(6)" class="tag is-white">6</button>
+        <button id="btnSub" onclick="enterOp(' - ')" class="tag is-primary">-</button>
+        <button id="btn7" onclick="enterDigit(7)" class="tag is-white">7</button>
+        <button id="btn8" onclick="enterDigit(8)" class="tag is-white">8</button>
+        <button id="btn9" onclick="enterDigit(9)" class="tag is-white">9</button>
+        <button id="btnMul" onclick="enterOp(' * ')" class="tag is-primary">*</button>
+        <button id="btn0" onclick="enterDigit(0)" class="tag is-white big">0</button>
+        <button id="btnDot" onclick="enterDigit('.')" class="tag is-white">.</button>
+        <button id="btnDiv" onclick="enterOp(' / ')" class="tag is-primary">/</button>
+
+
       </main>
     </div>
   </body>

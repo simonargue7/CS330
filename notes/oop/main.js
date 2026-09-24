@@ -1,0 +1,41 @@
+
+class Game {
+    constructor(title, designer, year) {
+        this.title = title;
+        this.designer = designer;
+        this.year = year;
+    }
+
+    toString() {
+        return `${this.title} was designed by ${this.designer} in ${this.year}.`;
+    }
+}
+
+class Shelf {
+    constructor() {
+        this.items = [];
+    }
+
+    add(newTitle) {
+        this.items.push(newTitle);
+    }
+
+    [Symbol.iterator]() {
+        for (let item of this.items) {
+            yield item;
+        }
+    }
+}
+
+let risk = new Game("Risk", "Albert Lamorisse", 1957);
+let monopoly = new Game("Landlord", 'Elizabeth Magie', 1904);
+console.log(risk.toString());
+
+let myGames = new Shelf();
+myGames.add(risk);
+myGames.add(monopoly);
+console.log(myGames);
+
+for (let game of myGames) {
+    console.log(game);
+}

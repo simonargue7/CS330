@@ -11,10 +11,64 @@
 </head>
 
 <body>
-    <div class="section">
-    </div>
+    <header>
+        <div class="container">
+            <h1 class="title">Notebook</h1>
+        </div>
+    </header>
+    <div class="container">
+            <form id="newNote">
+                <div class="columns">
+                <div class="column is-one-half">
+                <div id="fieldTitle">
+                    <label class="label">Title</label>
+                    <div class="control">
+                        <input id="title" type="text" class="input" placeholder="Note title">
+                    </div>
+                    <p class="help is-danger is-hidden">Required</p>
+                </div>
+                </div>
 
+                <div class="column is-one-half">
+                <div id="fieldColor">
+                    <label class="label">Color</label>
+                    <div class="control">
+                        <select name="color" id="color" class="input">
+                            <option value="white">White</option>
+                            <option value="yellow">Yellow</option>
+                            <option value="blue">Blue</option>
+                            <option value="green">Green</option>
+                        </select>
+                    </div>
+                    <p class="help is-danger is-hidden">Required</p>
+                </div>
+                </div>
+</div>
+
+                <div class="column is-full">
+                <div id="fieldText">
+                    <label class="label">Text</label>
+                    <div class="control">
+                        <textarea id="text" class="textarea" placeholder="Note text"></textarea>
+                    </div>
+                    <p class="help is-danger is-hidden">Required</p>
+                </div>
+                </div>
+
+
+                <div class="column is-full">
+                <div id="fieldButton">
+                    <div class="control">
+                        <button type="button" id="addNote" class="button is-info is-fullwidth" onclick="createNote()">Add Note</button>
+                    </div>
+                </div>
+                </div>
+
+
+            </form>
+    </div>
     <div class="section">
+        <div id="allNotes"></div>
     </div>
 </body>
 

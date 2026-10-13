@@ -1,9 +1,17 @@
 @import "https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css";
 
-.hard {}
+.hard {
+    border-left: 6px solid red;
+}
 
-.medium {}
+.medium {
+    border-left: 6px solid yellow;
+}
 
-.easy {}
+.easy {
+    border-left: 6px solid green;
+}
 
-.correct_answer {}
+.correct_answer {
+    background-color: green;
+}

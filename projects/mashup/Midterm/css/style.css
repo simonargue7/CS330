@@ -1,0 +1,405 @@
+/* colors are from the astro cactus theme */
+:root {
+    --bg: #fbfbfb;
+    --text: #2a2e33;
+    --muted: #5b6372;
+    --accent: #c8323d;
+    --surface: #eef0f3;
+    --surface-2: #e1e4e8;
+    --radius: 6px;
+
+    --bulma-body-background-color: var(--bg);
+    --bulma-text: var(--text);
+    --bulma-radius: var(--radius);
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+}
+
+main {
+    padding-inline: 1rem;
+}
+
+a {
+    color: var(--accent);
+}
+
+.is-hidden {
+    display: none !important;
+}
+
+.button {
+    background: var(--surface);
+    border: 0;
+    font-weight: 600;
+}
+
+.button:hover {
+    background: var(--surface-2);
+}
+
+.search-btn,
+.confirm-btn,
+.save-btn {
+    background: var(--accent);
+    color: white;
+}
+
+.search-btn:hover,
+.confirm-btn:hover,
+.save-btn:hover {
+    background: #a82832;
+    color: white;
+}
+
+.save-btn {
+    margin-top: 1.25rem;
+}
+
+.save-btn.is-saved {
+    background: var(--surface-2);
+    color: var(--text);
+}
+
+.topbar {
+    padding: 1.25rem 1rem;
+}
+
+.wordmark {
+    font-weight: 800;
+    font-size: 1.2rem;
+    color: var(--text);
+}
+
+/* ---- sky box, the color depends on the weather ---- */
+.sky {
+    padding: 2.5rem;
+    border-radius: var(--radius);
+    background: linear-gradient(#2c3a4f, #45546b);
+    color: white;
+    transition: background 1s;
+}
+
+.sky.weather-sunny {
+    background: linear-gradient(#6fa8e0, #cfe6f7);
+    color: #22262b;
+}
+
+.sky.weather-cloudy {
+    background: linear-gradient(#a6b0bd, #d9dee4);
+    color: #22262b;
+}
+
+.sky.weather-foggy {
+    background: linear-gradient(#a3a8ae, #ccd0d4);
+    color: #22262b;
+}
+
+.sky.weather-rainy {
+    background: linear-gradient(#3b4a5c, #5d6d80);
+}
+
+.sky.weather-snowy {
+    background: linear-gradient(#b3c9e0, #eef3f9);
+    color: #22262b;
+}
+
+.sky.weather-stormy {
+    background: linear-gradient(#1c2230, #3a4252);
+}
+
+.sky.is-night {
+    background: linear-gradient(#141a2e, #2d3554);
+    color: white;
+}
+
+.sky-title {
+    font-size: 2.25rem;
+    font-weight: 800;
+    line-height: 1.15;
+    color: inherit;
+}
+
+.sky-lead {
+    margin: 0.5rem 0 1.5rem;
+    opacity: 0.9;
+}
+
+.face {
+    font-weight: 800;
+    margin-left: 0.2rem;
+}
+
+.search {
+    max-width: 34rem;
+}
+
+/* input and button are stuck together so they need the same height */
+.search .input,
+.search .button {
+    height: 3rem;
+    border: 0;
+    box-shadow: none;
+}
+
+.sky-error {
+    margin-top: 0.5rem;
+    font-weight: 600;
+}
+
+.recent {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.75rem;
+}
+
+.recent-chip {
+    cursor: pointer;
+    border: 0;
+}
+
+.weather-box {
+    margin-top: 1.5rem;
+    max-width: 34rem;
+}
+
+.weather-temp {
+    font-size: 2.5rem;
+    font-weight: 800;
+}
+
+.weather-box .title,
+.weather-box strong {
+    color: inherit;
+    margin-bottom: 0.5rem;
+}
+
+.confirm-btn {
+    margin-top: 1rem;
+}
+
+/* ---- movies ---- */
+.columns {
+    margin-top: 1.5rem;
+}
+
+.section-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+}
+
+.now-showing {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.poster-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 1rem;
+}
+
+/* cards are buttons and buttons center their content, so line them up at the top */
+.movie-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    background: none;
+    border: 0;
+    padding: 0;
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+    color: inherit;
+}
+
+.poster {
+    aspect-ratio: 2 / 3;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--surface);
+}
+
+.poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.movie-card:hover .poster {
+    outline: 3px solid var(--accent);
+}
+
+.no-poster {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem;
+    text-align: center;
+    font-weight: 600;
+}
+
+.movie-title {
+    font-weight: 600;
+    margin-top: 0.4rem;
+    line-height: 1.25;
+}
+
+.movie-meta {
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.empty-state {
+    color: var(--muted);
+}
+
+/* ---- watchlist ---- */
+.watchlist {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+}
+
+.count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.5rem;
+    height: 1.5rem;
+    padding: 0 0.45rem;
+    margin-left: 0.3rem;
+    border-radius: 999px;
+    background: var(--accent);
+    color: white;
+    font-size: 0.8rem;
+    line-height: 1;
+    vertical-align: middle;
+}
+
+.watchlist-empty {
+    color: var(--muted);
+}
+
+.watchlist-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0;
+    border-bottom: 1px solid var(--surface-2);
+}
+
+.watchlist-open {
+    background: none;
+    border: 0;
+    padding: 0;
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+    color: inherit;
+}
+
+.watchlist-open:hover {
+    color: var(--accent);
+}
+
+/* ---- movie popup ---- */
+.details.modal-content {
+    background: var(--bg);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    width: min(760px, 94vw);
+    position: relative;
+}
+
+.details-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+}
+
+.details-top {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 1.5rem;
+}
+
+.details-title {
+    font-size: 1.6rem;
+    font-weight: 800;
+    padding-right: 2rem;
+}
+
+.details-meta,
+.details-credits {
+    color: var(--muted);
+    margin-bottom: 0.75rem;
+}
+
+.ratings {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.rating {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 0.35rem 0.7rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.rating-source {
+    font-size: 0.75rem;
+    color: var(--muted);
+}
+
+.details-wiki p {
+    margin-bottom: 0.4rem;
+}
+
+.site-footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.85rem;
+    padding: 2rem 1rem;
+}
+
+/* ---- phones ---- */
+@media (width <=600px) {
+    .sky {
+        padding: 1.5rem;
+    }
+
+    .sky-title {
+        font-size: 1.75rem;
+    }
+
+    .details-top {
+        grid-template-columns: 1fr;
+    }
+
+    .details-poster {
+        max-width: 160px;
+    }
+}
+
+#audio-btn {
+    position: absolute;
+    right: 1rem;
+}
+
+.is-disabled {
+    opacity: 0.5;
+}

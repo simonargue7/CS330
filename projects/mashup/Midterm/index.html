@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Movie Night Picker</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.2/css/bulma.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <a class="wordmark" href="./">Movie Night Picker</a>
+      <button class="button is-disabled" id="audio-btn">Audio Disabled</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- the sky color changes with the weather -->
+    <section class="sky" id="hero">
+      <h1 class="sky-title">What's the weather doing tonight?</h1>
+      <p class="sky-lead">Type a city. We check the weather there and pick movies to match <span class="face" id="mood-face">🎬</span></p>
+
+      <div class="field has-addons search">
+        <div class="control is-expanded">
+          <input class="input is-medium" type="text" id="city-input" placeholder="Decorah, Tokyo, London..." autocomplete="off">
+        </div>
+        <div class="control">
+          <button type="button" class="button is-medium search-btn" id="search-btn">Search</button>
+        </div>
+      </div>
+      <p class="sky-error" id="error-msg"></p>
+      <div class="recent" id="recent-cities"></div>
+
+      <div class="weather-box is-hidden" id="weather-box"></div>
+    </section>
+
+    <div class="columns">
+      <div class="column is-8">
+        <div class="now-showing is-hidden" id="now-showing">
+          <p id="now-showing-text"></p>
+          <button type="button" class="button" id="shuffle-btn">Shuffle</button>
+        </div>
+        <div class="poster-grid" id="movie-list"></div>
+      </div>
+
+      <aside class="column is-4">
+        <div class="watchlist">
+          <h2 class="section-title">Watchlist <span class="count" id="watchlist-count">0</span></h2>
+          <ul id="watchlist-items"></ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- movie popup -->
+  <div class="modal" id="movie-details">
+    <div class="modal-background" data-close></div>
+    <div class="modal-content details">
+      <button type="button" class="delete is-large details-close" aria-label="Close" data-close></button>
+      <div class="details-top">
+        <div class="details-poster" id="details-poster"></div>
+        <div>
+          <h2 class="details-title" id="details-title">Movie details</h2>
+          <p class="details-meta" id="details-meta"></p>
+          <div class="ratings" id="details-ratings"></div>
+          <p class="details-credits" id="details-credits"></p>
+          <div class="details-wiki" id="details-wiki"></div>
+          <button type="button" class="button save-btn" id="save-btn">Add to watchlist</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <p>Weather from Open-Meteo. Movies from TMDB. Ratings from OMDb. Summaries from Wikipedia.</p>
+  </footer>
+
+  <!-- config.js has the api keys and is not in the repo -->
+  <script src="js/config.js"></script>
+  <script src="js/model.js"></script>
+  <script src="js/view.js"></script>
+  <script src="js/controller.js"></script>
+</body>
+</html>

@@ -5,8 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Flask for Fun</title>
-    <!-- TODO: Add an icon -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='smile.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css")}}" />
 </head>
 
 <body>
@@ -25,7 +25,9 @@
                                 <label>Language</label>
                                 <div>
                                     <select name="language" id="selLang">
-                                        <!-- TODO: Populate language options -->
+                                        {% for code, language in languages.items() %}
+                                            <option value="{{ code }}">{{ language }}</option>
+                                        {% endfor %}
                                     </select>
                                 </div>
                             </div>
@@ -33,7 +35,9 @@
                                 <label>Category</label>
                                 <div>
                                     <select name="category" id="selCat">
-                                        <!-- TODO: Populate category options -->
+                                        {% for code, category in categories.items() %}
+                                            <option value="{{ code }}">{{ category }}</option>
+                                        {% endfor %}
                                     </select>
                                 </div>
                             </div>
@@ -41,7 +45,9 @@
                                 <label>Number</label>
                                 <div>
                                     <select name="number" id="selNum">
-                                        <!-- TODO: Populate number options -->
+                                        {% for number in numbers %}
+                                            <option value="{{ number }}">{{ number }}</option>
+                                        {% endfor %}
                                     </select>
                                 </div>
                             </div>
@@ -55,7 +61,8 @@
         </div>
         <div>
             <div id="jokes">
-                <!-- TODO: Populate with jokes or a placeholder -->
+                {% block content %}
+                {% endblock %}
             </div>
         </div>
     </main>

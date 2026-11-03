@@ -1,4 +1,9 @@
 {% extends "base.jinja" %}
 {% block content %}
-<!-- TODO: Add jokes here -->
+<p> Welcome to the funny zone </p>
+        {% for joke in jokes %}
+            <div class="article">
+                <div class="article header">{{joke}}</div>
+            </div>
+        {% endfor %}
 {% endblock %}

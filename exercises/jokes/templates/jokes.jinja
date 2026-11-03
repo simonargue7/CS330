@@ -6,4 +6,9 @@
                 <div class="article header">{{joke}}</div>
             </div>
         {% endfor %}
+        <img
+    src="{{ url_for('static', filename='clown.jpg') }}"
+    alt="Decoration"
+    style="position: fixed; right: 20px; top: 50%; transform: translateY(-50%); width: 250px;"
+>
 {% endblock %}

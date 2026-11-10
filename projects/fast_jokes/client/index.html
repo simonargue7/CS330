@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flask for Fun</title>
+    <link rel="icon" type="image/png" href='client/favicon.png'>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css" />
+    <link rel="stylesheet" href="site.css" />
+    <script src="main.js"></script>
+</head>
+
+<body>
+    <header>
+        <div>
+            <h1 class="title has-text-centered">Pick the language, the category and the number of jokes to hear</h1>
+        </div>
+    </header>
+    <main>
+        <div class="container">
+            <div>
+                <form id="formJokes">
+                    <div>
+                        <div class="columns is-mobile">
+                            <div id="fieldLanguage" class="column is-one-fourth">
+                                <label>Language</label>
+                                <div>
+                                    <select name="language" id="selLang">
+                                        <option value="any">ANY</option>
+                                        <option value="cs">CZECH</option>
+                                        <option value="de">GERMAN</option>
+                                        <option value="en">ENGLISH</option>
+                                        <option value="es">SPANISH</option>
+                                        <option value="eu">BASQUE</option>
+                                        <option value="fr">FRENCH</option>
+                                        <option value="gl">GALICIAN</option>
+                                        <option value="hu">HUNGARIAN</option>
+                                        <option value="it">ITALIAN</option>
+                                        <option value="lt">LITHUANIAN</option>
+                                        <option value="pl">POLISH</option>
+                                        <option value="sv">SWEDISH</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div id="fieldCategory" class="column is-one-fourth">
+                                <label>Category</label>
+                                <div>
+                                    <select name="category" id="selCat">
+                                            <option value="any">Any</option>
+                                            <option value="neutral">Neutral</option>
+                                            <option value="chuck">Chuck Norris</option>
+                                            
+                                    </select>
+                                </div>
+                            </div>
+                            <div id="fieldNumber" class="column is-one-fourth">
+                                <label>Number</label>
+                                <div>
+                                    <select name="number" id="selNum">
+                                        <option value="all">All</option>
+                                        <option value="1">1</option>
+                                        <option value="2">2</option>
+                                        <option value="5">5</option>
+                                        <option value="10">10</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div id="fieldID" class="column is-one-fourth">
+                                <label>ID <span class="has-text-grey is-size-7">Optional</span></label>
+                                <div>
+                                    <input type="number" name="id" id="jokeId"></input>
+                                </div>
+                            </div>
+                        </div>
+                            <div >
+                                <button type="submit" id="btnAmuse" class="button is-link is-fullwidth">Amuse me</button>
+                            </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <div>
+            <div id="jokes">
+            </div>
+        </div>
+    </main>
+</body>
+
+</html>

@@ -1,0 +1,3 @@
+[tool.fastapi]
+entrypoint = "gamelyy.app:app"
+

@@ -21,3 +21,13 @@ def get_data_from_db(query: str, params: tuple | None = None) -> list:
     """
     # TODO: Implement this function
     ...
+    db_path = current_app.config["DB_FILE"]
+    with sqlite3.connect(db_path) as conn:
+        conn.row_factory = sqlite3.Row
+        cursor = conn.cursor()
+        if params:
+            cursor.execute(query, params)
+        else:
+            cursor.execute(query)
+        return cursor.fetchall()
+

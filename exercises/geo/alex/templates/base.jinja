@@ -27,7 +27,15 @@
         </div>
     </nav>
     <div class="container" id="messages">
-        {# TODO: Display warnings here #}
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+        <article class="message is-{{ category }}">
+            <div class="message-body">
+                {{ message }}
+            </div>
+        </article>
+        {% endfor %}
+        {% endwith %}
     </div>
     <main class="container">
         {% block content %} {% endblock content %}

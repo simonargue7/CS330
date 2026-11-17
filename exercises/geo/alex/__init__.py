@@ -9,7 +9,7 @@ Geography app initialization
 import pathlib
 
 from dotenv import load_dotenv
-from flask import Flask
+from flask import Flask, app
 
 
 def create_app():
@@ -33,10 +33,21 @@ def create_app():
     if not data_source.exists():
         raise FileNotFoundError("Database not found")
     app.config["DB_FILE"] = data_source
+    app.config["SECRET_KEY"] = "development-secret-key"
     # Register routes
     app.register_blueprint(main)
     # Populate regions, subregions, and countries as part of the app config
     # TODO: Populate app.config["regions"] with all the distinct regions for later use in templates
     # TODO: Populate app.config["subregions"] with all the distinct subregions for later use in templates
     # TODO: Populate app.config["countries"] with all the distinct countries for later use in templates
+    with app.app_context():
+        app.config["regions"] = get_data_from_db(
+            "SELECT DISTINCT continental_region FROM country ORDER BY continental_region"
+        )
+        app.config["subregions"] = get_data_from_db(
+            "SELECT DISTINCT subregion FROM country ORDER BY subregion"
+        )
+        app.config["countries"] = get_data_from_db(
+            "SELECT name FROM country ORDER BY name"
+        )
     return app

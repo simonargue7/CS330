@@ -12,8 +12,8 @@ import subprocess
 import pytest
 from playwright.sync_api import Page, expect
 
-expect.set_options(timeout=1_000)
-APP_URL = "http://localhost:5000"
+expect.set_options(timeout=300)
+APP_URL = "http://127.0.0.1:5000"
 
 
 def setup_module(module):

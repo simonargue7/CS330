@@ -2,6 +2,21 @@
 
 {% block searchform %}
 
-{# TODO: Add search form #}
+<form method="get" action="{{ url_for('main.region') }}">
+
+    <div class="select">
+        <select name="region" id="selRegion">
+
+            {% for item in config["regions"] %}
+            <option value="{{ item['continental_region'] }}" {% if region==item['continental_region'] %}selected{% endif
+                %}>
+                {{ item['continental_region'] }}
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <button type="submit" class="button is-primary" id="btnInfo">Search</button>
+</form>
 
 {% endblock searchform %}

@@ -2,6 +2,20 @@
 
 {% block searchform %}
 
-{# TODO: Add search form #}
+<form method="get" action="{{ url_for('main.subregion') }}">
+
+    <div class="select">
+        <select name="subregion" id="selSubregion">
+
+            {% for item in config["subregions"] %}
+            <option value="{{ item['subregion'] }}" {% if subregion==item['subregion'] %}selected{% endif %}>
+                {{ item['subregion'] }}
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <button type="submit" class="button is-primary" id="btnInfo">Search</button>
+</form>
 
 {% endblock searchform %}

@@ -2,12 +2,54 @@
 
 {% block searchform %}
 
-{# TODO: Add search form #}
+<form method="get" action="{{ url_for('main.country') }}">
+
+    <div class="select">
+        <select name="country" id="selCountry">
+            {% for item in config["countries"] %}
+            <option value="{{ item['name'] }}" {% if country==item['name'] %}selected{% endif %}>
+                {{ item['name'] }}
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <button type="submit" class="button is-primary" id="btnInfo">
+        Search
+    </button>
+</form>
 
 {% endblock searchform %}
 
 {% block content %}
 
-{# TODO: Display country cities #}
+{% if cities %}
+<h2 class="title is-4">
+    {{ cities|length }} cities of {{ country }}
+</h2>
+
+<table class="table is-striped is-fullwidth" id="information">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Region</th>
+            <th>Population</th>
+
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for city in cities %}
+        <tr class="{% if city['id'] == capital %}is-selected{% endif %}">
+            <td>{{ city['name'] }}</td>
+            <td>{{ city['admin_region'] or 'N/A' }}</td>
+            <td>{{ city['population'] if city['population'] is not none else 'N/A' }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No cities found in this country.</p>
+{% endif %}
 
 {% endblock content %}

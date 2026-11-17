@@ -1,13 +1,93 @@
 {% extends "base.jinja" %}
 
 {% block searchform %}
+<form method="get" action="{{ url_for('main.country') }}">
+    <div class="select">
+        <select name="country" id="selCountry">
+            {% for item in config["countries"] %}
+            <option value="{{ item['name'] }}" {% if country==item['name'] %}selected{% endif %}>
+                {{ item['name'] }}
+            </option>
+            {% endfor %}
+        </select>
+    </div>
 
-{# TODO: Add search form #}
-
+    <button type="submit" class="button is-primary" id="btnInfo">
+        Search
+    </button>
+</form>
 {% endblock searchform %}
 
 {% block content %}
 
-{# TODO: Display country data #}
+{% if request.endpoint == "main.region" and not region %}
+<p>Please select a region.</p>
+
+{% elif request.endpoint == "main.subregion" and not subregion %}
+<p>Please select a subregion.</p>
+
+{% else %}
+
+<h2 class="title is-4">
+    {{ countries|length }} countries and territories of
+    {% if region %}
+    {{ region }}
+    {% elif subregion %}
+    {{ subregion }}
+    {% else %}
+    the world
+    {% endif %}
+</h2>
+
+<table class="table is-striped is-fullwidth" id="information">
+    <thead>
+        <tr>
+            <th>Official name</th>
+            <th>Capital</th>
+            <th>Region</th>
+            <th>Subregion</th>
+            <th>Area</th>
+            <th>Population</th>
+            <th>Population density</th>
+            <th>Government system</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for country in countries %}
+        <tr>
+            <td>
+                <a href="{{ url_for('main.country', name=country['name']) }}">
+                    {{ country['official_name'] }}
+                </a>
+            </td>
+
+            <td>{{ country['capital_name'] or 'N/A' }}</td>
+
+            <td>
+                <a href="{{ url_for('main.region', name=country['continental_region']) }}">
+                    {{ country['continental_region'] }}
+                </a>
+            </td>
+
+            <td>
+                <a href="{{ url_for('main.subregion', name=country['subregion']) }}">
+                    {{ country['subregion'] }}
+                </a>
+            </td>
+
+            <td>{{ country['area'] if country['area'] is not none else 'N/A' }}</td>
+
+            <td>{{ country['population_2023'] if country['population_2023'] is not none else 'N/A' }}</td>
+
+            <td>{{ country['population_density'] if country['population_density'] is not none else 'N/A' }}</td>
+
+            <td>{{ country['government_system'] or 'N/A' }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endif %}
 
 {% endblock content %}

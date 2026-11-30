@@ -11,7 +11,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const number = document.getElementById("selNum").value;
         const id = document.getElementById("jokeId").value;
 
-        const BASE_URL = "http://127.0.0.1:5000/api/v1/jokes";
+        const BASE_URL = "https://fast-jokes-inh3.onrender.com";
 
 
 

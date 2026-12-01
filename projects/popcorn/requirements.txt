@@ -1,0 +1,9 @@
+Flask
+Flask-SQLAlchemy
+SQLAlchemy
+Flask-Marshmallow
+marshmallow
+marshmallow-sqlalchemy
+Flask-WTF
+WTForms
+python-dotenv

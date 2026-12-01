@@ -1,0 +1,191 @@
+{% extends "base.jinja" %}
+
+{% block content %}
+
+<h1 class="title">{{ scout.name }}'s Sales</h1>
+
+<form method="POST">
+
+    <div class="table-container">
+        <table class="table is-striped is-bordered is-fullwidth is-narrow">
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Date</th>
+                    <th>Customer Name</th>
+                    <th>Phone</th>
+                    <th>Address</th>
+                    <th>Payment</th>
+                    <th>Comment</th>
+                    <th>Delivered</th>
+
+                    {% for product in products %}
+                    <th>
+                        {{ product.flavor }}
+                        <div>${{ product.price }}</div>
+                    </th>
+                    {% endfor %}
+
+                    <th>Total</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for sale in sales %}
+                <tr>
+                    <td>{{ sale.id }}</td>
+
+                    <td>{{ sale.date }}</td>
+
+                    <td>
+                        {% if mode == "edit" %}
+                        <input class="input" name="customer_name_{{ sale.id }}" value="{{ sale.customer_name }}"
+                            required>
+                        {% else %}
+                        {{ sale.customer_name }}
+                        {% endif %}
+                    </td>
+
+                    <td>{{ sale.customer_phone }}</td>
+
+                    <td>
+                        {% if mode == "edit" %}
+                        <input class="input" name="customer_address_{{ sale.id }}" value="{{ sale.customer_address }}"
+                            required>
+                        {% else %}
+                        {{ sale.customer_address }}
+                        {% endif %}
+                    </td>
+
+                    <td>{{ sale.payment_method }}</td>
+
+                    <td>
+                        {% if mode == "edit" %}
+                        <input class="input" name="comment_{{ sale.id }}" value="{{ sale.comment }}">
+                        {% else %}
+                        {{ sale.comment }}
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        <input type="checkbox" name="delivered_{{ sale.id }}" {% if sale.delivered %}checked{% endif %}
+                            {% if mode !="edit" %}disabled{% endif %}>
+                    </td>
+
+                    {% for product in products %}
+                    <td>
+                        {{ sale.quantities.get(product.id, 0) }}
+                    </td>
+                    {% endfor %}
+
+                    <td>${{ sale.total }}</td>
+
+                </tr>
+                {% endfor %}
+
+                {% if mode == "add" %}
+                <tr>
+                    <td>New</td>
+
+                    <td>
+                        <input class="input" type="date" name="date" required>
+                    </td>
+
+                    <td>
+                        <input class="input" name="customer_name" required>
+                    </td>
+
+                    <td>
+                        <input class="input" type="tel" name="customer_phone" required>
+                    </td>
+
+                    <td>
+                        <input class="input" name="customer_address" required>
+                    </td>
+
+                    <td>
+                        <div class="select">
+                            <select name="payment_method">
+                                <option value="cash">Cash</option>
+                                <option value="check">Check</option>
+                            </select>
+                        </div>
+                    </td>
+
+                    <td>
+                        <input class="input" name="comment">
+                    </td>
+
+                    <td>
+                        <input type="checkbox" disabled>
+                    </td>
+
+                    {% for product in products %}
+                    <td>
+                        <input class="input" type="number" name="product_{{ product.id }}" min="0" value="0" required>
+                    </td>
+                    {% endfor %}
+
+                    <td>—</td>
+
+                </tr>
+                {% endif %}
+
+            </tbody>
+
+            <tfoot>
+                <tr>
+                    <th colspan="8">Total</th>
+
+                    {% for product in products %}
+                    <th>{{ flavor_totals.get(product.id, 0) }}</th>
+                    {% endfor %}
+
+                    <th>${{ grand_total }}</th>
+                </tr>
+            </tfoot>
+
+        </table>
+    </div>
+
+    <div class="buttons">
+
+        {% if mode == "edit" %}
+
+        <a class="button" href="{{ url_for('scout.get_orders', scout_id=scout.id) }}">
+            Cancel
+        </a>
+
+        <button class="button is-link" type="submit">
+            Save
+        </button>
+
+        {% elif mode == "add" %}
+
+        <button class="button is-link" type="submit">
+            Add
+        </button>
+
+        <a class="button" href="{{ url_for('scout.get_orders', scout_id=scout.id) }}">
+            Finished
+        </a>
+
+        {% elif mode == "view" %}
+
+        <a class="button is-link" href="{{ url_for('scout.edit_sales', scout_id=scout.id) }}">
+            Edit
+        </a>
+
+        <a class="button is-link" href="{{ url_for('scout.add_sale', scout_id=scout.id) }}">
+            Add Sale
+        </a>
+
+        {% endif %}
+
+    </div>
+
+</form>
+
+{% endblock %}

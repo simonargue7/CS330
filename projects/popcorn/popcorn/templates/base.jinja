@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Popcorn Sales</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.2/css/bulma.min.css">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <h1 class="title page-title">Popcorn Sales</h1>
+        </div>
+    </header>
+
+    <main class="section">
+        <div class="container">
+
+            <div class="buttons">
+                <a class="button is-link" href="{{ url_for('scout.get_orders', scout_id=0) }}">
+                    Scout View
+                </a>
+
+                <a class="button is-link" href="{{ url_for('kernel.overview') }}">
+                    Kernel View
+                </a>
+            </div>
+
+            {% block content %}
+            {% endblock content %}
+
+        </div>
+    </main>
+</body>
+
+</html>

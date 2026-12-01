@@ -1,0 +1,109 @@
+{% extends "base.jinja" %}
+
+{% block content %}
+
+<h1 class="title">Total Pack Sales</h1>
+
+<div class="table-container">
+    <table class="table is-striped is-bordered is-fullwidth">
+
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Scout Name</th>
+
+                {% for product in products %}
+                <th>
+                    {{ product.flavor }}
+                    <div>${{ product.price }}</div>
+                </th>
+                {% endfor %}
+
+                <th>Total Items</th>
+                <th>Total Revenue</th>
+                <th>Payment Verified</th>
+                <th>Delivered</th>
+                <th>Comment</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for scout in scouts %}
+            <tr>
+                <td>{{ scout.id }}</td>
+
+                <td>
+                    <a href="{{ url_for('scout.get_orders', scout_id=scout.id) }}">
+                        {{ scout.name }}
+                    </a>
+                </td>
+
+                {% for product in products %}
+                <td>
+                    {{ orders[scout.id].quantities.get(product.id, 0) }}
+                </td>
+                {% endfor %}
+
+                <td>{{ orders[scout.id].item_count }}</td>
+
+                <td>
+                    ${{ orders[scout.id].total }}
+                </td>
+
+                <td>
+                    <form id="order_{{ scout.id }}" method="POST"
+                        action="{{ url_for('kernel.edit_order', scout_id=scout.id) }}">
+
+                        {{ forms[scout.id].hidden_tag() }}
+
+                        {{ forms[scout.id].payment_verified(
+                        id="payment_verified_" ~ scout.id,
+                        onchange="this.form.submit()"
+                        ) }}
+
+                    </form>
+                </td>
+
+                <td>
+                    {{ forms[scout.id].order_delivered(
+                    id="order_delivered_" ~ scout.id,
+                    form="order_" ~ scout.id,
+                    onchange="this.form.submit()"
+                    ) }}
+                </td>
+
+                <td>
+                    {{ forms[scout.id].kernel_comment(
+                    id="kernel_comment_" ~ scout.id,
+                    class_="input",
+                    form="order_" ~ scout.id,
+                    onchange="this.form.submit()"
+                    ) }}
+                </td>
+
+            </tr>
+            {% endfor %}
+
+        </tbody>
+
+        <tfoot>
+            <tr>
+                <th colspan="2">Pack Total</th>
+
+                {% for product in products %}
+                <th>{{ totals.get(product.id, 0) }}</th>
+                {% endfor %}
+
+                <th>{{ item_count }}</th>
+
+                <th>${{ grand_total }}</th>
+
+                <th colspan="3"></th>
+            </tr>
+        </tfoot>
+
+    </table>
+</div>
+
+{% endblock %}

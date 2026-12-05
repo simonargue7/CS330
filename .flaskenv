@@ -1,0 +1,9 @@
+FLASK_APP = ""
+FLASK_DATA_FILE = ""
+FLASK_RUN_HOST=""
+FLASK_RUN_CERT=""
+FLASK_RUN_KEY=""
+FLASK_DATABASE="____.db"
+FLASK_SECRET_KEY="" #python -c import secrets; print(secrets.token_hex(32))
+FLASK_GOOGLE_CLIENT_ID=""
+FLASK_GOOGLE_CLIENT_SECRET=""

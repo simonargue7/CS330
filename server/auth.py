@@ -1,5 +1,5 @@
 # Final Project
-# 12/5/2026
+# 12/8/2026
 # auth.py
 
 import datetime
@@ -10,7 +10,7 @@ from flask import Blueprint, current_app, redirect, request, url_for
 from flask_login import login_required, login_user, logout_user
 
 from . import client, db, login_manager
-from .models import User
+from .model import User
 
 auth = Blueprint("auth", __name__, url_prefix="/auth")
 

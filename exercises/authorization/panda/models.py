@@ -18,6 +18,14 @@ from . import db, mm
 class User(UserMixin, db.Model):
     __tablename__ = "user"
 
+    id: Mapped[str] = mapped_column(primary_key=True)
+    name: Mapped[str]
+    email: Mapped[str] = mapped_column(unique=True)
+    picture: Mapped[str]
+
+    def __str__(self):
+        return self.name
+
 
 # Marshmallow schema
 class UserSchema(mm.SQLAlchemyAutoSchema):

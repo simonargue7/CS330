@@ -50,12 +50,14 @@ def create_app() -> Flask:
 
     # Initialize database
     db_file = app_dir / pathlib.Path(f"{app.config['DATABASE']}")
-    app.config["SQLALCHEMY_DATABASE_URI"] = f"sqlite:////{db_file}"
+    db_file.parent.mkdir(parents=True, exist_ok=True)
+
+    app.config["SQLALCHEMY_DATABASE_URI"] = f"sqlite:///{db_file.as_posix()}"
+
     db.init_app(app)
-    if not pathlib.Path(app.config["SQLALCHEMY_DATABASE_URI"]).exists():
-        with app.app_context():
-            db.create_all()
+
     with app.app_context():
+        db.create_all()
         mm.init_app(app)
 
     # Register routes

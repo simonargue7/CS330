@@ -1,5 +1,5 @@
 # Final Project
-# 12/8/2026
+# 12/9/2026
 # model.py
 
 
@@ -28,8 +28,8 @@ class ItemList(db.Model):
     numberOfItems: Mapped[int] = mapped_column()
     totalCost: Mapped[int] = mapped_column()
     
-    order: Mapped["Order"] = relationship("Order") #check me
-
+    order_id: Mapped[int] = mapped_column(ForeignKey("order.Orderid"))
+    order: Mapped["Order"] = relationship("Order")
 
 class Order(db.Model):
     __tablename__ = "order"
@@ -37,8 +37,8 @@ class Order(db.Model):
     Orderid: Mapped[int] = mapped_column(primary_key=True)
     count: Mapped[int] = mapped_column()
     
-    item: Mapped["Item"] = relationship("Item") #check me
-
+    item_id: Mapped[int] = mapped_column(ForeignKey("item.Itemid"))
+    item: Mapped["Item"] = relationship("Item")
 
 class Item(db.Model):
     __tablename__ = "item"
@@ -50,16 +50,16 @@ class Item(db.Model):
     rating: Mapped[str] = mapped_column()
     itemPicture: Mapped[str] = mapped_column()
     
-    category: Mapped["Category"] = relationship("Category") #check me
-
+    category_id: Mapped[int] = mapped_column(ForeignKey("category.Categoryid"))
+    category: Mapped["Category"] = relationship("Category", back_populates="items")
 
 class Category(db.Model):
     __tablename__ = "category"
     
     Categoryid: Mapped[int] = mapped_column(primary_key=True)
     categoryPicture: Mapped[str] = mapped_column()
-    numebrOfResults: Mapped[int] = mapped_column()
-
+    numeberOfResults: Mapped[int] = mapped_column()
+    items: Mapped[list["Item"]] = relationship("Item", back_populates="category")
 
 
 

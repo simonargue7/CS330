@@ -1,14 +1,63 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="">
+<!-- Final Project -->
+<!-- 12/9/2026 -->
+<!-- index.jinja -->
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>name</title>
-    <!--<link rel="shortcut icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}">-->
+    <title>nameAuth</title>
+    <!-- <link rel="shortcut icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}">-->
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
 </head>
 
 <body>
+    <header class="hero is-primary">
+        <div class="container hero-body">
+            <h1 class="title">PandAuth</h1>
+        </div>
+    </header>
+    <nav class="navbar container" role="navigation" aria-label="main navigation">
+        <div class="navbar-start">
+            <div class="navbar-item">
+                <a href='{{ url_for("main.index") }}'>Home</a>
+            </div>
+        </div>
+        <div class="navbar-end">
+            <div class="navbar-item">
+                {% if current_user.is_authenticated %}
+                    <a href='{{ url_for("auth.logout") }}' role="button" class="button is-warning" id="logoutBtn">
+                        Log out</a>
+                {% else %}
+                    <a href='{{ url_for("auth.login") }}' role="button" class="button is-info" id="loginBtn">
+                        Log in</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+    <main>
+        <div class="container">
+            {% if current_user.is_authenticated %}
+                <article id="profile">
+                    <!-- <p>Welcome, {{ current_user | string }}!</p> -->
+                    <p>Welcome, {{ current_user.username }}!</p>
+                    <p>You're logged in using Google email <strong>{{ current_user.email }}</strong> </p>
+                    <img src="{{ current_user.picture }}" alt="Google profile pic" />
+                </article>
+            {% else %}
+                <p>Please, log in!</p>
+            {% endif %}
+        </div>
+    </main>
+    <footer>
+        <div class="container p-5">
+            &copy; 2026
+        </div>
+    </footer>
+</body>
+
+</html>
 
     

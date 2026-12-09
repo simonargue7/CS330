@@ -1,5 +1,5 @@
 # Final Project
-# 12/8/2026
+# 12/9/2026
 # __init__.py
 
 
@@ -27,12 +27,20 @@ def create_app() -> Flask:
     from .routes import main
 
     app = Flask(__name__)
+    
+    #Need for render hosting. preemptive to stop crash:
+    app.wsgi_app = ProxyFix(app.wsgi_app, x_proto=1, x_host=1)
+
 
     # Load configuration
     app_dir = pathlib.Path(__file__).parents[1]
     dotenv.load_dotenv(app_dir / pathlib.Path(".flaskenv"))
     app.config.from_prefixed_env()
+
+    #This will still load your local .env if it exists, but it will silently fall back to Render's environment variables if not.
     app.config.from_mapping(dotenv.dotenv_values(app_dir / pathlib.Path(".env")))
+
+
 
     # Initialize secret key if necessary
     if not app.config.get("SECRET_KEY"):
@@ -47,7 +55,7 @@ def create_app() -> Flask:
 
     # Initialize database
     db_file = app_dir / pathlib.Path(f"{app.config['DATABASE']}")
-    app.config["SQLALCHEMY_DATABASE_URI"] = f"sqlite:////{db_file}"
+    app.config["SQLALCHEMY_DATABASE_URI"] = f"sqlite:///{db_file}"
     db.init_app(app)
     if not pathlib.Path(app.config["SQLALCHEMY_DATABASE_URI"]).exists():
         with app.app_context():

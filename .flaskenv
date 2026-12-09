@@ -1,4 +1,4 @@
-FLASK_APP = ""
+FLASK_APP = "server"
 FLASK_DATA_FILE = ""
 FLASK_RUN_HOST=""
 FLASK_RUN_CERT=""

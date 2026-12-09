@@ -19,7 +19,7 @@
         <div class="container" id="alerts">
             <div class="column is-12"> 
                 <div class="box">
-                    <h1 class="title">Welcome to the server! Please Login to continue   <button class="button is-link">Login</button></h1> <!-- Title? -->
+                    <h1 class="title"> <button class="button is-danger" id="alertCloseButton">X</button>    Welcome to the server! Please Login to continue   <button class="button is-link" id="loginButton">Login</button></h1> <!-- Title? -->
                 </div>
             </div>
         </div>
@@ -73,6 +73,62 @@
     </header>
 
     <main>
+        <div class="container" id="products">
+            <div class="columns is-multiline" id="productList">
+                <div class="column is-12">
+                    <div class="box">
+                        <h1 class="title">Products</h1>
+                    </div>
+                </div>
+
+                <!-- Product cards will be dynamically inserted here -->
+                 <!-- Example product card structure -->
+
+                <div class="column is-4 product-card">
+                    <div class="box">
+                        <h2 class="subtitle">Product Name <button class="button is-small is-light wishlist">Heart</button></h2>
+                        <img src="product-image.jpg" alt="Product Image" class="product-image">
+                        <p>Price: $XX.XX</p>
+                        <button class="button is-primary">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="column is-4 product-card">
+                    <div class="box">
+                        <h2 class="subtitle">Product Name <button class="button is-small is-light wishlist">Heart</button></h2>
+                        <img src="product-image.jpg" alt="Product Image" class="product-image">
+                        <p>Price: $XX.XX</p>
+                        <button class="button is-primary">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="column is-4 product-card">
+                    <div class="box">
+                        <h2 class="subtitle">Product Name <button class="button is-small is-light wishlist">Heart</button></h2>
+                        <img src="product-image.jpg" alt="Product Image" class="product-image">
+                        <p>Price: $XX.XX</p>
+                        <button class="button is-primary">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="column is-4 product-card">
+                    <div class="box">
+                        <h2 class="subtitle">Product Name <button class="button is-small is-light wishlist">Heart</button></h2>
+                        <img src="product-image.jpg" alt="Product Image" class="product-image">
+                        <p>Price: $XX.XX</p>
+                        <button class="button is-primary">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="column is-4 product-card">
+                    <div class="box">
+                        <h2 class="subtitle">Product Name <button class="button is-small is-light wishlist">Heart</button></h2>
+                        <img src="product-image.jpg" alt="Product Image" class="product-image">
+                        <p>Price: $XX.XX</p>
+                        <button class="button is-primary">Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- End of example product cards. Delete once actual products are available-->
+                 
+            </div>
+        </div>
         <div class="container">
             <div>
                 <form id="Form"> <!-- Pre emptive form-->

@@ -37,7 +37,7 @@ def create_app() -> Flask:
     dotenv.load_dotenv(app_dir / pathlib.Path(".flaskenv"))
     app.config.from_prefixed_env()
 
-    #This will still load your local .env if it exists, but it will silently fall back to Render's environment variables if not.
+    #This will still load local .env if it exists, but it will silently fall back to Renders environment variables if not.
     app.config.from_mapping(dotenv.dotenv_values(app_dir / pathlib.Path(".env")))
 
 

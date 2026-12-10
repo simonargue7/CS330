@@ -14,6 +14,7 @@ from .model import User
 
 auth = Blueprint("auth", __name__, url_prefix="/auth")
 
+### TODO: change to render url
 Client_Index_link = "http://127.0.0.1:5500/index.html" #change to render url
 
 @auth.get("/login")
@@ -83,13 +84,6 @@ def callback():
     return transfer()
 
 
-@auth.route("/transfer")
-def transfer():
-    #redirect back to main client side HTML
-    #return redirect("http://127.0.0.1:5500/index.html") 
-    return redirect(Client_Index_link)
-
-
 @auth.route("/logout")
 @login_required
 def logout():
@@ -98,6 +92,13 @@ def logout():
     #return redirect(url_for("main.index"))
     #return redirect("http://127.0.0.1:5500/index.html") #redirect back to main client side HTML
     return transfer()
+
+
+@auth.route("/transfer")
+def transfer():
+    #redirect back to main client side HTML
+    #return redirect("http://127.0.0.1:5500/index.html") 
+    return redirect(Client_Index_link)
 
 
 @login_manager.user_loader

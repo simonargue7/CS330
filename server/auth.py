@@ -14,6 +14,7 @@ from .model import User
 
 auth = Blueprint("auth", __name__, url_prefix="/auth")
 
+Client_Index_link = "http://127.0.0.1:5500/index.html" #change to render url
 
 @auth.get("/login")
 def login():
@@ -63,7 +64,7 @@ def callback():
         return "User email not available or not verified by Google.", 400
 
     users_email = userinfo_response["email"]
-    user = db.session.query(User).filter_by(email=users_email).first()     # Check if user exists in database
+    user = db.session.query(User).filter_by(email=users_email).first() # Check if user exists in database
 
     
     # If they don't exist, create a new user...
@@ -78,19 +79,15 @@ def callback():
     login_user(user)
     #return redirect(url_for("main.index"))
     #return redirect(current_app.config.get("CLIENT_URL", "/")) #from .flaskenv! (needs to be changed when deployed)
-    return redirect("http://127.0.0.1:5500/index.html")
+    #return redirect("http://127.0.0.1:5500/index.html")
+    return transfer()
 
-
-'''
-@auth.route("/profile")
-@login_required
-def profilePage():
-    return redirect(url_for("main.jinja"))
-'''
 
 @auth.route("/transfer")
 def transfer():
-    return redirect("http://127.0.0.1:5500/index.html") #redirect back to main client side HTML
+    #redirect back to main client side HTML
+    #return redirect("http://127.0.0.1:5500/index.html") 
+    return redirect(Client_Index_link)
 
 
 @auth.route("/logout")

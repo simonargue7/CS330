@@ -5,6 +5,7 @@
 
 // If we are on Render, use the Render URL. Otherwise, use localhost.
 const isProduction = window.location.hostname.includes("onrender.com");
+
 const API_BASE_URL = isProduction
     ? "https://your-render-backend-url.onrender.com"  //need to change to our render url!
     : "http://127.0.0.1:5000";
@@ -15,8 +16,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (loginButton) {
         loginButton.addEventListener("click", () => {
-            // Send the user to the backend login route
-            window.location.href = `${API_BASE_URL}/auth/login`;
+            const profileBtn = document.getElementById("profileButton");
+
+            if (profileBtn.textContent != Login) {
+                window.location.href = `${API_BASE_URL}/login`;
+            }
+            else {
+                // Send the user to the backend login route
+                window.location.href = `${API_BASE_URL}/auth/login`;
+            }
+
+
+
         });
     }
 

@@ -1,5 +1,5 @@
 # Final Project
-# 12/8/2026
+# 12/10/2026
 # auth.py
 
 import datetime
@@ -76,7 +76,11 @@ def callback():
         db.session.commit()
 
     login_user(user)
-    return redirect(url_for("main.index"))
+    #return redirect(url_for("main.index"))
+    #return redirect("http://localhost:5000/client/index.html") #client side. not the jinja now!
+    return redirect(current_app.config.get("CLIENT_URL", "/")) #from .flaskenv! (needs to be changed when deployed)
+
+
 
 
 @auth.route("/logout")

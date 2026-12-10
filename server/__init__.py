@@ -1,5 +1,5 @@
 # Final Project
-# 12/9/2026
+# 12/10/2026
 # __init__.py
 
 
@@ -12,6 +12,7 @@ from flask import Flask
 from flask_login import LoginManager
 from flask_marshmallow import Marshmallow
 from flask_sqlalchemy import SQLAlchemy
+from flask_cors import CORS
 from oauthlib.oauth2 import WebApplicationClient
 from werkzeug.middleware.proxy_fix import ProxyFix #for Render hosting
 
@@ -31,6 +32,8 @@ def create_app() -> Flask:
     
     #Need for render hosting. preemptive to stop crash:
     app.wsgi_app = ProxyFix(app.wsgi_app, x_proto=1, x_host=1)
+    CORS(app, supports_credentials=True)
+
 
 
     # Load configuration
@@ -55,7 +58,7 @@ def create_app() -> Flask:
     app.config["GOOGLE_CONFIG"] = requests.get(GOOGLE_DISCOVERY_URL).json()
 
     # Initialize database
-    db_file = app_dir / pathlib.Path(f"{app.config['DATABASE']}")
+    db_file = app_dir / pathlib.Path(f"{app.config['DATABASE']}")  
     app.config["SQLALCHEMY_DATABASE_URI"] = f"sqlite:///{db_file}"
     db.init_app(app)
     if not pathlib.Path(app.config["SQLALCHEMY_DATABASE_URI"]).exists():
@@ -69,3 +72,5 @@ def create_app() -> Flask:
     app.register_blueprint(auth)
 
     return app
+
+# flask run --debug

@@ -77,10 +77,20 @@ def callback():
 
     login_user(user)
     #return redirect(url_for("main.index"))
-    #return redirect("http://localhost:5000/client/index.html") #client side. not the jinja now!
     #return redirect(current_app.config.get("CLIENT_URL", "/")) #from .flaskenv! (needs to be changed when deployed)
     return redirect("http://127.0.0.1:5500/index.html")
 
+
+'''
+@auth.route("/profile")
+@login_required
+def profilePage():
+    return redirect(url_for("main.jinja"))
+'''
+
+@auth.route("/transfer")
+def transfer():
+    return redirect("http://127.0.0.1:5500/index.html") #redirect back to main client side HTML
 
 
 @auth.route("/logout")
@@ -89,8 +99,8 @@ def logout():
     """Log out"""
     logout_user()
     #return redirect(url_for("main.index"))
-    return redirect("http://127.0.0.1:5500/index.html")
-
+    #return redirect("http://127.0.0.1:5500/index.html") #redirect back to main client side HTML
+    return transfer()
 
 
 @login_manager.user_loader

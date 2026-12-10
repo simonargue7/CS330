@@ -18,14 +18,16 @@ document.addEventListener("DOMContentLoaded", () => {
         loginButton.addEventListener("click", () => {
             const profileBtn = document.getElementById("profileButton");
 
+            window.location.href = `${API_BASE_URL}/login`;
+            /*
             if (profileBtn.textContent != Login) {
-                window.location.href = `${API_BASE_URL}/login`;
-            }
+                window.location.href = `${ API_BASE_URL }/login`;
+        }
             else {
                 // Send the user to the backend login route
                 window.location.href = `${API_BASE_URL}/auth/login`;
             }
-
+            */
 
 
         });

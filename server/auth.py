@@ -88,7 +88,9 @@ def callback():
 def logout():
     """Log out"""
     logout_user()
-    return redirect(url_for("main.index"))
+    #return redirect(url_for("main.index"))
+    return redirect("http://127.0.0.1:5500/index.html")
+
 
 
 @login_manager.user_loader

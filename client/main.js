@@ -18,7 +18,7 @@ document.addEventListener("DOMContentLoaded", () => {
         loginButton.addEventListener("click", () => {
             const profileBtn = document.getElementById("profileButton");
 
-            window.location.href = `${API_BASE_URL}/login`;
+            window.location.href = `${API_BASE_URL}/auth/login`;
             /*
             if (profileBtn.textContent != Login) {
                 window.location.href = `${ API_BASE_URL }/login`;

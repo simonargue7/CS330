@@ -13,23 +13,15 @@ const API_BASE_URL = isProduction
 
 document.addEventListener("DOMContentLoaded", () => {
     const loginButton = document.getElementById("loginButton");
+    const profileBtn = document.getElementById("profileButton");
+
 
     if (loginButton) {
         loginButton.addEventListener("click", () => {
-            const profileBtn = document.getElementById("profileButton");
-
             window.location.href = `${API_BASE_URL}/auth/login`;
-            /*
-            if (profileBtn.textContent != Login) {
-                window.location.href = `${ API_BASE_URL }/login`;
-        }
-            else {
-                // Send the user to the backend login route
-                window.location.href = `${API_BASE_URL}/auth/login`;
-            }
-            */
-
-
+        });
+        profileBtn.addEventListener("click", () => {
+            window.location.href = `${API_BASE_URL}/auth/login`;
         });
     }
 
@@ -39,13 +31,13 @@ document.addEventListener("DOMContentLoaded", () => {
     }).then(response => response.json()).then(data => {
         if (data.authenticated) {
             const alerts = document.getElementById("alerts");
-            if (alerts) alerts.style.display = "none";
+            if (alerts) alerts.style.display = "none"; //replace these 2 with remove alerts function and call!
 
             // Update the Profile button
-            const profileBtn = document.getElementById("profileButton");
             if (profileBtn) {
                 profileBtn.textContent = data.username;
             }
+            profileBtn.addEventListener("click", () => { window.location.href = `${API_BASE_URL}`; }); //allow to got to profile page
         }
     }).catch(err => console.error("Error checking auth status:", err));
 });

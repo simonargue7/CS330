@@ -78,8 +78,8 @@ def callback():
     login_user(user)
     #return redirect(url_for("main.index"))
     #return redirect("http://localhost:5000/client/index.html") #client side. not the jinja now!
-    return redirect(current_app.config.get("CLIENT_URL", "/")) #from .flaskenv! (needs to be changed when deployed)
-
+    #return redirect(current_app.config.get("CLIENT_URL", "/")) #from .flaskenv! (needs to be changed when deployed)
+    return redirect("http://127.0.0.1:5500/index.html")
 
 
 

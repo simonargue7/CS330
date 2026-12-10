@@ -7,7 +7,7 @@
 const isProduction = window.location.hostname.includes("onrender.com");
 const API_BASE_URL = isProduction
     ? "https://your-render-backend-url.onrender.com"  //need to change to our render url!
-    : "http://localhost:5000";
+    : "http://127.0.0.1:5000";
 
 
 document.addEventListener("DOMContentLoaded", () => {

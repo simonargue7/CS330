@@ -14,6 +14,7 @@ const API_BASE_URL = isProduction
 document.addEventListener("DOMContentLoaded", () => {
     const loginButton = document.getElementById("loginButton");
     const profileBtn = document.getElementById("profileButton");
+    const alertCloseBtn = document.getElementById("alertCloseButton");
 
 
     if (loginButton) {
@@ -24,14 +25,18 @@ document.addEventListener("DOMContentLoaded", () => {
             window.location.href = `${API_BASE_URL}/auth/login`;
         });
     }
+    if (alertCloseBtn) {
+        alertCloseBtn.addEventListener("click", () => {
+            removeAlerts();
+        });
+    }
 
     // Check if the user is logged in
     fetch(`${API_BASE_URL}/api/me`, {
         credentials: 'include' //This suposidly sends the session cookie across different ports/domains! (so user stays loggged in!)
     }).then(response => response.json()).then(data => {
         if (data.authenticated) {
-            const alerts = document.getElementById("alerts");
-            if (alerts) alerts.style.display = "none"; //replace these 2 with remove alerts function and call!
+            removeAlerts();
 
             // Update the Profile button
 
@@ -44,3 +49,11 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }).catch(err => console.error("Error checking auth status:", err));
 });
+
+
+function removeAlerts() {
+    const alerts = document.getElementById("alerts");
+    if (alerts) {
+        alerts.style.display = "none";
+    }
+}

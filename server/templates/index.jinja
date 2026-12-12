@@ -38,6 +38,19 @@
     <main>
         <div class="container">
             {% if current_user.is_authenticated %}
+                <!-- New Google Badge Subtitle -->
+                <div class="has-text-centered mt-6 mb-5">
+                    <p class="subtitle is-5">
+                        <span class="icon-text">
+                            <span class="icon has-text-info">
+                                <ion-icon name="logo-google"></ion-icon>
+                            </span>
+                            <span>Logged in with Google</span>
+                        </span>
+                    </p>
+                </div>
+                
+                <!-- Profile Card -->
                 <div class="box mt-6" style="max-width: 500px; margin: 0 auto;">
                     <div class="media">
                         <div class="media-left">

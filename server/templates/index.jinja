@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <!-- Final Project -->
-<!-- 12/10/2026 -->
+<!-- 12/12/2026 -->
 <!-- index.jinja -->
 
 <head>
@@ -15,24 +15,22 @@
 
 <body>
     <header class="hero is-primary">
-        <div class="container hero-body">
+        <div class="container hero-body has-text-centered">
             <h1 class="title">Website Name Profile Page</h1>
         </div>
     </header>
     <nav class="navbar container" role="navigation" aria-label="main navigation">
         <div class="navbar-start">
             <div class="navbar-item">
-                <a href='{{ url_for("auth.transfer") }}'>Home</a>
+                <a href='{{ url_for("auth.transfer") }}' role="button" class="button is-success">Home</a>
             </div>
         </div>
         <div class="navbar-end">
             <div class="navbar-item">
                 {% if current_user.is_authenticated %}
-                    <a href='{{ url_for("auth.logout") }}' role="button" class="button is-warning" id="logoutBtn">
-                        Log out</a>
+                    <a href='{{ url_for("auth.logout") }}' role="button" class="button is-danger" id="logoutBtn">Log out</a>
                 {% else %}
-                    <a href='{{ url_for("auth.login") }}' role="button" class="button is-info" id="loginBtn">
-                        Log in</a>
+                    <a href='{{ url_for("auth.login") }}' role="button" class="button is-info" id="loginBtn">Log in</a>
                 {% endif %}
             </div>
         </div>
@@ -40,24 +38,31 @@
     <main>
         <div class="container">
             {% if current_user.is_authenticated %}
-                <article id="profile">
-                    <!-- <p>Welcome, {{ current_user | string }}!</p> -->
-                    <p>Welcome, {{ current_user.username }}!</p>
-                    <p>You're logged in using Google email <strong>{{ current_user.email }}</strong> </p>
-                    <img src="{{ current_user.picture }}" alt="Google profile pic" />
-                </article>
+                <div class="box mt-6" style="max-width: 500px; margin: 0 auto;">
+                    <div class="media">
+                        <div class="media-left">
+                            <figure class="image is-128x128">
+                                <!-- Added style to make the image a circle -->
+                                <img class="is-rounded" src="{{ current_user.picture }}" alt="Profile Picture" />
+                            </figure>
+                        </div>
+                        <div class="media-content">
+                            <div class="content">
+                                <p class="title is-4">{{ current_user.username }}</p>
+                                <p class="subtitle is-6">{{ current_user.email }}</p>
+                                <p>Welcome to your account dashboard!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             {% else %}
                 <p>Please, log in!</p>
             {% endif %}
         </div>
     </main>
     <footer>
-        <div class="container p-5">
-            &copy; 2026
-        </div>
     </footer>
 </body>
-
 </html>
 
     

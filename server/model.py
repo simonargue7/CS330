@@ -1,14 +1,19 @@
 # Final Project
-# 12/9/2026
+# 12/12/2026
 # model.py
 
+import csv
 
 from flask_login import UserMixin
 from marshmallow import fields
 from sqlalchemy import ForeignKey
-from sqlalchemy.orm import Mapped, mapped_column, relationship
+from sqlalchemy.exc import IntegrityError
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
 from . import db, mm
+
+
+class Base(DeclarativeBase): ...
 
 
 # SQLAlchemy model
@@ -73,3 +78,37 @@ class UserSchema(mm.SQLAlchemyAutoSchema):
         model = User
         include_relationships = True
         
+
+
+
+def load_data(filename: str):
+    with open(filename) as f:
+        content = csv.DictReader(f)
+        try:
+            for row in content:
+                #Check if category exists, if not create it
+                category = Category.query.filter_by(name=row["categoryName"]).first()
+                if not category:
+                    category = Category(
+                        name=row["categoryName"],
+                        categoryPicture=row["categoryPicture"],
+                        numeberOfResults=0
+                    )
+                    db.session.add(category)
+                    db.session.commit() # Commit to get the Category ID
+
+                #Create the Item
+                item = Item(
+                    name=row["name"],
+                    price=int(row["price"]),
+                    description=row["description"],
+                    rating=row["rating"],
+                    itemPicture=row["itemPicture"],
+                    category_id=category.Categoryid
+                )
+                db.session.add(item)
+            db.session.commit()
+            print("Successfully loaded products from CSV!")
+        except IntegrityError:
+            db.session.rollback()
+            print("Data already exists, skipping.")

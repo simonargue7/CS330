@@ -26,7 +26,7 @@ client = WebApplicationClient("")
 
 def create_app() -> Flask:
     from .auth import auth
-    from .model import load_data
+    from .model import load_data, Item
     from .routes import main
 
     app = Flask(__name__)
@@ -72,6 +72,19 @@ def create_app() -> Flask:
     # Register routes
     app.register_blueprint(main)
     app.register_blueprint(auth)
+
+    from .seed import seed_database
+
+    @app.cli.command("seed")
+    
+    def seed():
+        db.create_all()
+
+        if db.session.query(Item).first() is None:
+            seed_database()
+            print("Database populated successfully.")
+        else:
+            print("Database already populated.")
 
     return app
 

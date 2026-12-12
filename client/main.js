@@ -57,3 +57,4 @@ function removeAlerts() {
         alerts.style.display = "none";
     }
 }
+

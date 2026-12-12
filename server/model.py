@@ -62,6 +62,7 @@ class Category(db.Model):
     __tablename__ = "category"
     
     Categoryid: Mapped[int] = mapped_column(primary_key=True)
+    name: Mapped[str] = mapped_column()
     categoryPicture: Mapped[str] = mapped_column()
     numeberOfResults: Mapped[int] = mapped_column()
     items: Mapped[list["Item"]] = relationship("Item", back_populates="category")
@@ -97,7 +98,6 @@ def load_data(filename: str):
                     db.session.add(category)
                     db.session.commit() # Commit to get the Category ID
 
-                #Create the Item
                 item = Item(
                     name=row["name"],
                     price=int(row["price"]),

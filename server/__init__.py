@@ -1,5 +1,5 @@
 # Final Project
-# 12/10/2026
+# 12/12/2026
 # __init__.py
 
 
@@ -26,6 +26,7 @@ client = WebApplicationClient("")
 
 def create_app() -> Flask:
     from .auth import auth
+    from .model import load_data
     from .routes import main
 
     app = Flask(__name__)
@@ -35,7 +36,6 @@ def create_app() -> Flask:
     CORS(app, supports_credentials=True)
 
 
-
     # Load configuration
     app_dir = pathlib.Path(__file__).parents[1]
     dotenv.load_dotenv(app_dir / pathlib.Path(".flaskenv"))
@@ -43,7 +43,6 @@ def create_app() -> Flask:
 
     #This will still load local .env if it exists, but it will silently fall back to Renders environment variables if not.
     app.config.from_mapping(dotenv.dotenv_values(app_dir / pathlib.Path(".env")))
-
 
 
     # Initialize secret key if necessary
@@ -57,13 +56,16 @@ def create_app() -> Flask:
     GOOGLE_DISCOVERY_URL = "https://accounts.google.com/.well-known/openid-configuration"
     app.config["GOOGLE_CONFIG"] = requests.get(GOOGLE_DISCOVERY_URL).json()
 
-    # Initialize database
+     # Initialize database
     db_file = app_dir / pathlib.Path(f"{app.config['DATABASE']}")  
     app.config["SQLALCHEMY_DATABASE_URI"] = f"sqlite:///{db_file}"
     db.init_app(app)
-    if not pathlib.Path(app.config["SQLALCHEMY_DATABASE_URI"]).exists():
+    
+    if not pathlib.Path(db_file).exists():
         with app.app_context():
             db.create_all()
+            load_data(app_dir / "products.csv") 
+            
     with app.app_context():
         mm.init_app(app)
 

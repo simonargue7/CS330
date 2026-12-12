@@ -34,8 +34,11 @@ document.addEventListener("DOMContentLoaded", () => {
             if (alerts) alerts.style.display = "none"; //replace these 2 with remove alerts function and call!
 
             // Update the Profile button
+
             if (profileBtn) {
-                profileBtn.textContent = data.username;
+                //profileBtn.textContent = data.username;
+                profileBtn.innerHTML = `<img src="${data.picture}" alt="Profile" class="profile-pic">`;
+
             }
             profileBtn.addEventListener("click", () => { window.location.href = `${API_BASE_URL}`; }); //allow to got to profile page
         }

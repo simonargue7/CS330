@@ -1,1 +1,25 @@
 @import "https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css";
+
+/*dear blma, please accept my css*/
+#profileButton {
+    height: 60px !important;
+    width: 60px !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 50% !important;
+    overflow: hidden !important;
+    flex-shrink: 0 !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Make the image a perfect circle and prevent it from stretching */
+#profileButton .profile-pic {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    border-radius: 50% !important;
+    margin: 0 !important;
+}

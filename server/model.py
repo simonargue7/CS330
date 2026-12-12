@@ -9,6 +9,7 @@ from marshmallow import fields
 from sqlalchemy import ForeignKey
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
+import requests
 
 from . import db, mm
 
@@ -82,33 +83,76 @@ class UserSchema(mm.SQLAlchemyAutoSchema):
 
 
 
-def load_data(filename: str):
-    with open(filename) as f:
-        content = csv.DictReader(f)
-        try:
-            for row in content:
-                #Check if category exists, if not create it
-                category = Category.query.filter_by(name=row["categoryName"]).first()
-                if not category:
-                    category = Category(
-                        name=row["categoryName"],
-                        categoryPicture=row["categoryPicture"],
-                        numeberOfResults=0
-                    )
-                    db.session.add(category)
-                    db.session.commit() # Commit to get the Category ID
+def create_database():
+    response = requests.get(
+        "https://dummyjson.com/products?limit=0",
+        timeout=30
+    )
+    response.raise_for_status()
 
-                item = Item(
-                    name=row["name"],
-                    price=int(row["price"]),
-                    description=row["description"],
-                    rating=row["rating"],
-                    itemPicture=row["itemPicture"],
-                    category_id=category.Categoryid
-                )
-                db.session.add(item)
-            db.session.commit()
-            print("Successfully loaded products from CSV!")
-        except IntegrityError:
-            db.session.rollback()
-            print("Data already exists, skipping.")
+    products = response.json()["products"]
+
+    categories = {} #Beauty, Home & Living, Groceries, Electronics, Fashion, Automotive
+
+    for product in products:
+        category_name = product["category"]
+
+        if category_name in {"beauty", "fragrances", "skin-care"}:
+            category_name = "Beauty"
+
+        elif category_name in {"furniture", "home-decoration", "kitchen-accessories"}:
+            category_name = "Home & Living"
+
+        elif category_name in {"tablets", "smartphones", "mobile-accessories", "laptops"}:
+            category_name = "Electronics"
+
+        elif category_name in {"motorcycle", "vehicle"}:
+            category_name = "Automotive"
+
+        elif category_name in {"groceries"}:
+            category_name = "Groceries"
+
+        elif category_name in {
+            "tops",
+            "womens-bags",
+            "womens-dresses",
+            "womens-jewellery",
+            "womens-shoes",
+            "womens-watches",
+            "mens-shirts",
+            "mens-shoes",
+            "mens-watches",
+            "sunglasses"
+        }:
+            category_name = "Fashion"
+
+        else:
+            continue
+
+
+        if category_name not in categories:
+            category = Category(
+                name=category_name,
+                categoryPicture=product["thumbnail"],
+                numeberOfResults=0
+            )
+
+            db.session.add(category)
+            categories[category_name] = category
+
+        category = categories[category_name]
+
+        item = Item(
+            Itemid=product["id"],
+            name=product["title"],
+            price=product["price"],
+            description=product["description"],
+            rating=product["rating"],
+            itemPicture=product["thumbnail"],
+            category=category
+        )
+
+        db.session.add(item)
+        category.numeberOfResults += 1
+
+    db.session.commit()

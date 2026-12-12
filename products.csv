@@ -1,7 +1,0 @@
-name,price,description,rating,itemPicture,categoryName,categoryPicture
-"Wireless Headphones",99,"Noise-cancelling over-ear headphones",4.5,"https://picsum.photos/seed/headphones/400/300","Electronics","https://picsum.photos/seed/elec/100/100"
-"Mechanical Keyboard",120,"RGB mechanical keyboard with blue switches",4.8,"https://picsum.photos/seed/keyboard/400/300","Electronics","https://picsum.photos/seed/elec/100/100"
-"Python Crash Course",35,"A hands-on, project-based introduction to programming",4.9,"https://picsum.photos/seed/book1/400/300","Books","https://picsum.photos/seed/books/100/100"
-"Flask Web Development",45,"Building web applications with Python",4.7,"https://picsum.photos/seed/book2/400/300","Books","https://picsum.photos/seed/books/100/100"
-"Coffee Maker",80,"12-cup programmable coffee maker",4.2,"https://picsum.photos/seed/coffee/400/300","Home","https://picsum.photos/seed/home/100/100"
-"Ergonomic Office Chair",250,"Mesh back chair with lumbar support",4.6,"https://picsum.photos/seed/chair/400/300","Home","https://picsum.photos/seed/home/100/100"

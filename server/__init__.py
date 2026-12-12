@@ -26,7 +26,7 @@ client = WebApplicationClient("")
 
 def create_app() -> Flask:
     from .auth import auth
-    from .model import load_data, Item
+    from .model import Item
     from .routes import main
 
     app = Flask(__name__)
@@ -60,28 +60,24 @@ def create_app() -> Flask:
     db_file = app_dir / pathlib.Path(f"{app.config['DATABASE']}")  
     app.config["SQLALCHEMY_DATABASE_URI"] = f"sqlite:///{db_file}"
     db.init_app(app)
-    
-    if not pathlib.Path(db_file).exists():
-        with app.app_context():
-            db.create_all()
-            load_data(app_dir / "products.csv") 
             
     with app.app_context():
+        db.create_all()
         mm.init_app(app)
 
     # Register routes
     app.register_blueprint(main)
     app.register_blueprint(auth)
 
-    from .seed import seed_database
+    from .model import create_database
 
-    @app.cli.command("seed")
+    @app.cli.command("create_database") #flask --app server create_database
     
-    def seed():
+    def database():
         db.create_all()
 
         if db.session.query(Item).first() is None:
-            seed_database()
+            create_database()
             print("Database populated successfully.")
         else:
             print("Database already populated.")

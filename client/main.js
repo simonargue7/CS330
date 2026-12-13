@@ -84,6 +84,10 @@ function displayProducts(products, category = null) {
         let card = document.createElement("div");
         card.classList.add("column", "is-3", "product-card");
 
+        card.addEventListener("click", () => {
+            viewItem(product.Itemid);
+        });
+
         let box = document.createElement("div");
         box.classList.add("box");
 
@@ -163,6 +167,8 @@ async function addToWishlist(item_id) { }
 async function removeFromWishlist(item_id) { }
 
 async function sortItems(method) { }
+
+async function viewItem(item_id) { }
 
 
 async function init() {

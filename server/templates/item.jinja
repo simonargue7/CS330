@@ -18,9 +18,7 @@
                 <!-- Left side: Back to Store -->
                 <div class="level-left">
                     <div class="level-item">
-                        <a href='{{ url_for("auth.transfer") }}' class="button is-link is-light">
-                            &larr; Back to Store
-                        </a>
+                        <a href='{{ url_for("auth.transfer") }}' class="button is-link is-light">&larr; Back to Store</a>
                     </div>
                 </div>
 
@@ -28,13 +26,9 @@
                 <div class="level-right">
                     <div class="level-item">
                         {% if current_user.is_authenticated %}
-                            <a href='{{ url_for("main.index") }}' class="button is-success">
-                                Profile
-                            </a>
+                            <a href='{{ url_for("main.index") }}' class="button is-success">Profile</a>
                         {% else %}
-                            <a href='{{ url_for("auth.login") }}' class="button is-info">
-                                Log In
-                            </a>
+                            <a href='{{ url_for("auth.login") }}' class="button is-info">Log In</a>
                         {% endif %}
                     </div>
                 </div>
@@ -60,9 +54,7 @@
                         <span class="tag is-light is-medium">Rating</span>
                     </div>
 
-                    <p class="content is-medium">
-                        {{ description }}
-                    </p>
+                    <p class="content is-medium">{{ description }}</p>
 
                     <hr>
 
@@ -74,9 +66,7 @@
                         </div>
                         <div class="level-right">
                             <div class="level-item">
-                                <button class="button is-primary is-large">
-                                    Add to Cart
-                                </button>
+                                <button class="button is-primary is-large">Add to Cart</button>
                             </div>
                         </div>
                     </div>

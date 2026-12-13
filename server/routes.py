@@ -1,5 +1,5 @@
 # Final Project
-# 12/10/2026
+# 12/13/2026
 # routes.py
 
 from flask import Blueprint, render_template, jsonify, request
@@ -51,3 +51,8 @@ def get_product(item_id: int):
         image=item["itemPicture"],
         category=item["category"]
     )
+    
+    
+@main.app_errorhandler(404)
+def not_found_error(error):
+    return render_template("404.jinja"), 404

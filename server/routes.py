@@ -30,13 +30,13 @@ def get_user():
 @main.route("/api/products")
 def products():
     category_id = request.args.get("category_id", type=int)
-
     return jsonify(get_products(category_id))
 
 
 @main.route("/api/categories")
 def categories():
     return jsonify(get_categories())
+
 
 @main.get("/product/<int:item_id>")
 def get_product(item_id: int):
@@ -52,20 +52,20 @@ def get_product(item_id: int):
         category=item["category"]
     )
     
-@main.route("/api/cart", methods=["POST"])
+    
+@main.route("/api/cart", methods=["GET", "POST"])
 @login_required
-def add_to_cart_route():
-    data = request.get_json()
-    
-    if((not data) or ("item_id" not in data)):
-        return jsonify({"error": "Missing item_id"}), 400 # <-- Error handling (Requirement 6!)
-        
-    item_id = data["item_id"]
-   
-    result = add_to_cart(current_user.id, item_id)  # Call logic function
-    
-    return jsonify(result), 200
-    
+def cart_api():
+    if(request.method == "POST"):
+        data = request.get_json()
+        if((not data) or ("item_id" not in data)):
+            return jsonify({"error": "Missing item_id"}), 400
+        result = add_to_cart(current_user.id, data["item_id"])
+        return jsonify(result), 200
+    else:
+        # If it's a GET request, return the cart items
+        return jsonify(get_cart_items(current_user.id))
+
     
 @main.app_errorhandler(404)
 def not_found_error(error):

@@ -1,5 +1,5 @@
 # Final Project
-# 12/10/2026
+# 12/13/2026
 # auth.py
 
 import datetime
@@ -17,6 +17,7 @@ auth = Blueprint("auth", __name__, url_prefix="/auth")
 ### TODO: change to render url
 Client_Index_link = "http://127.0.0.1:5500/index.html" #change to render url
 
+
 @auth.get("/login")
 def login():
     """Log in"""
@@ -32,6 +33,7 @@ def login():
     )
     
     return redirect(request_uri)
+
 
 @auth.route("/login/callback")
 def callback():
@@ -97,7 +99,6 @@ def logout():
 @auth.route("/transfer")
 def transfer():
     #redirect back to main client side HTML
-    #return redirect("http://127.0.0.1:5500/index.html") 
     return redirect(Client_Index_link)
 
 

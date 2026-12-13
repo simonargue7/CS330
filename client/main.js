@@ -5,7 +5,6 @@
 
 // If we are on Render, use the Render URL. Otherwise, use localhost.
 const isProduction = window.location.hostname.includes("onrender.com");
-
 const API_BASE_URL = isProduction
     ? "https://your-render-backend-url.onrender.com"  //need to change to our render url!
     : "http://127.0.0.1:5000";
@@ -191,6 +190,16 @@ async function init() {
     clearCategoryBtn.addEventListener("click", () => {
         getProducts();
     });
+
+
+    // Open the new cart page
+    const cartButton = document.getElementById("cartButton");
+    if (cartButton) {
+        cartButton.addEventListener("click", () => {
+            window.location.href = "cart.html";
+        });
+    }
+
 }
 
 init();

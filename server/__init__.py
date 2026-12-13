@@ -1,5 +1,5 @@
 # Final Project
-# 12/12/2026
+# 12/13/2026
 # __init__.py
 
 
@@ -26,7 +26,7 @@ client = WebApplicationClient("")
 
 def create_app() -> Flask:
     from .auth import auth
-    from .model import Item
+    from .model import Item, create_database
     from .routes import main
 
     app = Flask(__name__)
@@ -41,7 +41,7 @@ def create_app() -> Flask:
     dotenv.load_dotenv(app_dir / pathlib.Path(".flaskenv"))
     app.config.from_prefixed_env()
 
-    #This will still load local .env if it exists, but it will silently fall back to Renders environment variables if not.
+    #This will still load local .env if it exists, but will silently fall back to Renders environment variables if not.
     app.config.from_mapping(dotenv.dotenv_values(app_dir / pathlib.Path(".env")))
 
 
@@ -64,6 +64,11 @@ def create_app() -> Flask:
     with app.app_context():
         db.create_all()
         mm.init_app(app)
+        
+        if db.session.query(Item).first() is None:
+            print("Database is empty. Fetching products from API...")
+            create_database()
+            print("Database populated successfully!")
 
     # Register routes
     app.register_blueprint(main)

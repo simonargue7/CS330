@@ -22,6 +22,7 @@ def get_item(item_id: int) -> dict:
     scout = db.get_or_404(Item, item_id)
     return ItemSchema().dump(scout)
 
+
 def add_to_cart(user_id: int, item_id: int) -> dict:
     existing_order = db.session.scalars(select(Order).filter_by(user_id=user_id, item_id=item_id)).first()
 

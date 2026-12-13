@@ -4,6 +4,7 @@
 
 
 // If we are on Render, use the Render URL. Otherwise, use localhost.
+const API_URL = "http://127.0.0.1:5000";
 const isProduction = window.location.hostname.includes("onrender.com");
 
 const API_BASE_URL = isProduction
@@ -59,29 +60,112 @@ function removeAlerts() {
 }
 
 async function getProducts(categoryId = null) {
-    let url = "/api/products";
+    let url = `${API_URL}/api/products`;
 
     if (categoryId !== null) {
         url += `?category_id=${categoryId}`;
     }
 
     const response = await fetch(url);
-    return await response.json();
+    const products = await response.json()
+    displayProducts(products, categoryId);
 }
 
+function displayProducts(products, category = null) {
+    console.log("Displaying Products");
 
-function displayProducts(products) {
-    // Dynamically Build products
-    // Wipe products display
-    // For product in products: Card, image, wishlist button, name, price, add to cart button
-    // add card to products display
+    let productBanner = document.getElementById("productCategory");
+    productBanner.textContent = category ?? "All Products";
+
+    let container = document.getElementById("productList");
+    container.innerHTML = "";
+
+    for (const product of products) {
+        let card = document.createElement("div");
+        card.classList.add("column", "is-3", "product-card");
+
+        let box = document.createElement("div");
+        box.classList.add("box");
+
+        let wishlist = document.createElement("input");
+        wishlist.type = "checkbox";
+        wishlist.classList.add("wishListToggle", "is-small");
+
+        wishlist.addEventListener("change", () => {
+            if (wishlist.checked) {
+                addToWishlist(product.Itemid);
+            } else {
+                removeFromWishlist(product.Itemid);
+            }
+        });
+
+        let image = document.createElement("img");
+        image.src = product.itemPicture;
+        image.alt = product.name;
+
+        let name = document.createElement("h2");
+        name.classList.add("subtitle");
+        name.textContent = product.name;
+
+        let price = document.createElement("p");
+        price.classList.add("subtitle");
+        price.textContent = "$" + product.price;
+
+        let id = document.createElement("p");
+        id.classList.add("subtitle");
+        id.textContent = product.Itemid;
+
+        let cartButton = document.createElement("button");
+        cartButton.classList.add("button", "is-primary");
+        cartButton.textContent = "Add To Cart";
+
+        cartButton.addEventListener("click", () => {
+            addToCart(product.Itemid);
+        });
+
+        box.append(wishlist, image, name, price, id, cartButton);
+        card.appendChild(box);
+        container.appendChild(card);
+    }
+}
+
+// Dynamically Build products
+// Wipe products display
+// For product in products: Card, image, wishlist button, name, price, add to cart button
+// add card to products display
+
+
+
+async function getCategories() {
+    return (await fetch(`${API_URL}/api/categories`)).json();
+}
+
+function displayCategories(categories) {
+    let container = document.getElementById("categorySelect")
+    for (const category of categories) {
+        console.log(category)
+        let column = document.createElement("div");
+        column.classList.add("column", "is-4", "category");
+        let card = document.createElement("div");
+        card.classList.add("box");
+        let button = document.createElement("button");
+        button.textContent = category["name"];
+        button.classList.add("is-link");
+        button.addEventListener("click", () => {
+            getProducts(category["Categoryid"]);
+        });
+        card.appendChild(button);
+        column.appendChild(card);
+        container.appendChild(column);
+    }
 
 }
 
 
 async function init() {
-    const products = await getProducts();
-    displayProducts(products);
+    getProducts();
+    const categories = await getCategories();
+    displayCategories(categories);
 }
 
 init();

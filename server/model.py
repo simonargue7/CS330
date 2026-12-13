@@ -51,7 +51,7 @@ class Item(db.Model):
     
     Itemid: Mapped[int] = mapped_column(primary_key=True)
     name: Mapped[str] = mapped_column()
-    price: Mapped[int] = mapped_column()
+    price: Mapped[float] = mapped_column()
     description: Mapped[str] = mapped_column()
     rating: Mapped[str] = mapped_column()
     itemPicture: Mapped[str] = mapped_column()

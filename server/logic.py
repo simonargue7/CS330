@@ -15,4 +15,4 @@ def get_products(category_id: int | None = None) -> list[dict]:
 def get_categories() -> list[dict]:
     stmt = select(Category)
     categories = db.session.scalars(stmt).all()
-    return ItemSchema(many=True).dump(categories)
+    return CategorySchema(many=True).dump(categories)

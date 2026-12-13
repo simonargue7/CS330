@@ -12,13 +12,32 @@
 </head>
 <body>
     <section class="section">
-        <div class="container">
-            
-            <!-- Back Button -->
-            <div class="mb-5">
-                <a href='{{ url_for("auth.transfer") }}' class="button is-link is-light">
-                    &larr; Back to Store
-                </a>
+        <div class="container"> 
+            <!-- Top Navigation -->
+            <div class="level mb-5">
+                <!-- Left side: Back to Store -->
+                <div class="level-left">
+                    <div class="level-item">
+                        <a href='{{ url_for("auth.transfer") }}' class="button is-link is-light">
+                            &larr; Back to Store
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right side: Profile / Log In -->
+                <div class="level-right">
+                    <div class="level-item">
+                        {% if current_user.is_authenticated %}
+                            <a href='{{ url_for("main.index") }}' class="button is-success">
+                                Profile
+                            </a>
+                        {% else %}
+                            <a href='{{ url_for("auth.login") }}' class="button is-info">
+                                Log In
+                            </a>
+                        {% endif %}
+                    </div>
+                </div>
             </div>
 
             <div class="columns is-vcentered">

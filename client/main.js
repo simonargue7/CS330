@@ -129,13 +129,6 @@ function displayProducts(products, category = null) {
     }
 }
 
-// Dynamically Build products
-// Wipe products display
-// For product in products: Card, image, wishlist button, name, price, add to cart button
-// add card to products display
-
-
-
 async function getCategories() {
     return (await fetch(`${API_URL}/api/categories`)).json();
 }
@@ -160,6 +153,16 @@ function displayCategories(categories) {
     }
 
 }
+
+
+// Button functionality to implement
+async function addToCart(item_id) { }
+
+async function addToWishlist(item_id) { }
+
+async function removeFromWishlist(item_id) { }
+
+async function sortItems(method) { }
 
 
 async function init() {

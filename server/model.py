@@ -80,7 +80,25 @@ class UserSchema(mm.SQLAlchemyAutoSchema):
         model = User
         include_relationships = True
         
+class ItemSchema(mm.SQLAlchemyAutoSchema):
+    """Item schema"""
 
+    class Meta:
+        """Metadata"""
+
+        model = Item
+        include_relationships = True
+        include_fk = True
+
+class CategorySchema(mm.SQLAlchemyAutoSchema):
+    """Category schema"""
+
+    class Meta:
+        """Metadata"""
+
+        model = Category
+        include_relationships = True
+        include_fk = True
 
 
 def create_database():

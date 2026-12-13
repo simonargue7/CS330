@@ -58,3 +58,30 @@ function removeAlerts() {
     }
 }
 
+async function getProducts(categoryId = null) {
+    let url = "/api/products";
+
+    if (categoryId !== null) {
+        url += `?category_id=${categoryId}`;
+    }
+
+    const response = await fetch(url);
+    return await response.json();
+}
+
+
+function displayProducts(products) {
+    // Dynamically Build products
+    // Wipe products display
+    // For product in products: Card, image, wishlist button, name, price, add to cart button
+    // add card to products display
+
+}
+
+
+async function init() {
+    const products = await getProducts();
+    displayProducts(products);
+}
+
+init();

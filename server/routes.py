@@ -2,8 +2,9 @@
 # 12/10/2026
 # routes.py
 
-from flask import Blueprint, render_template, jsonify
+from flask import Blueprint, render_template, jsonify, request
 from flask_login import current_user
+from .logic import *
 
 
 main = Blueprint("main", __name__, url_prefix="/")
@@ -25,3 +26,14 @@ def get_user():
         })
     else:
         return jsonify({"authenticated": False})
+
+@main.route("/api/products")
+def products():
+    category_id = request.args.get("category_id", type=int)
+
+    return jsonify(get_products(category_id))
+
+
+@main.route("/api/categories")
+def categories():
+    return jsonify(get_categories())

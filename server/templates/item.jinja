@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Final Project -->
+<!-- 12/13/2026 -->
+<!-- item.jinja -->
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ name }} | Store Name</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+    <section class="section">
+        <div class="container">
+            
+            <!-- Back Button -->
+            <div class="mb-5">
+                <a href='{{ url_for("auth.transfer") }}' class="button is-link is-light">
+                    &larr; Back to Store
+                </a>
+            </div>
+
+            <div class="columns is-vcentered">
+                <!-- Product Image -->
+                <div class="column is-half">
+                    <figure class="image is-4by3">
+                        <img src="{{ image }}" alt="{{ name }}" style="object-fit: contain; background-color: #f5f5f5; border-radius: 8px;">
+                    </figure>
+                </div>
+
+                <!-- Product Details -->
+                <div class="column is-half">
+                    <h1 class="title is-2">{{ name }}</h1>
+                    <h2 class="subtitle is-4 has-text-grey">{{ category.name }}</h2>
+                    
+                    <div class="tags has-addons mb-4">
+                        <span class="tag is-warning is-medium">
+                            <strong>★ {{ rating }}</strong>
+                        </span>
+                        <span class="tag is-light is-medium">Rating</span>
+                    </div>
+
+                    <p class="content is-medium">
+                        {{ description }}
+                    </p>
+
+                    <hr>
+
+                    <div class="level">
+                        <div class="level-left">
+                            <div class="level-item">
+                                <h2 class="title is-3 has-text-success">${{ price }}</h2>
+                            </div>
+                        </div>
+                        <div class="level-right">
+                            <div class="level-item">
+                                <button class="button is-primary is-large">
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+</body>
+</html>

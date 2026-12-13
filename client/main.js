@@ -159,16 +159,28 @@ function displayCategories(categories) {
 }
 
 
-// Button functionality to implement
+// Functionality to implement
 async function addToCart(item_id) { }
 
 async function addToWishlist(item_id) { }
 
 async function removeFromWishlist(item_id) { }
 
-async function sortItems(method) { }
+async function editCart(item_id, num) { } //Change the number of items in the cart, removes at 0
 
-async function viewItem(item_id) { }
+async function sortItems(method) { } // Need to add a sort methodology selector
+
+async function clearCategory() { } // Need to add a button for this
+
+async function viewItem(item_id) { } // Seperate page
+
+async function viewCart() { } // Seperate page
+
+async function viewWishlist() { } // Seperate page (maybe same base as cart?)
+
+async function checkOut() { } // Seperate page
+
+async function aboutUs() { } // Funny about the company page when clicking on the logo
 
 
 async function init() {

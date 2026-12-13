@@ -1,10 +1,9 @@
 // Final Project
-// 12/12/2026
+// 12/13/2026
 // main.js
 
 
 // If we are on Render, use the Render URL. Otherwise, use localhost.
-const API_URL = "http://127.0.0.1:5000";
 const isProduction = window.location.hostname.includes("onrender.com");
 
 const API_BASE_URL = isProduction
@@ -60,7 +59,7 @@ function removeAlerts() {
 }
 
 async function getProducts(categoryId = null) {
-    let url = `${API_URL}/api/products`;
+    let url = `${API_BASE_URL}/api/products`;
 
     if (categoryId !== null) {
         url += `?category_id=${categoryId}`;
@@ -85,7 +84,7 @@ function displayProducts(products, category = null) {
         card.classList.add("column", "is-3", "product-card");
 
         card.addEventListener("click", () => {
-            window.location.href = `${API_URL}/product/${product.Itemid}`; // basically viewItem()
+            window.location.href = `${API_BASE_URL}/product/${product.Itemid}`; // basically viewItem()
         });
 
         let box = document.createElement("div");
@@ -139,7 +138,7 @@ function displayProducts(products, category = null) {
 }
 
 async function getCategories() {
-    return (await fetch(`${API_URL}/api/categories`)).json();
+    return (await fetch(`${API_BASE_URL}/api/categories`)).json();
 }
 
 function displayCategories(categories) {

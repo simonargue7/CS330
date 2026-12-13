@@ -1,5 +1,5 @@
 # Final Project
-# 12/12/2026
+# 12/13/2026
 # model.py
 
 import csv
@@ -45,6 +45,9 @@ class Order(db.Model):
     
     item_id: Mapped[int] = mapped_column(ForeignKey("item.Itemid"))
     item: Mapped["Item"] = relationship("Item")
+    
+    user_id: Mapped[int] = mapped_column(ForeignKey("user.id"))
+    user: Mapped["User"] = relationship("User")
 
 class Item(db.Model):
     __tablename__ = "item"

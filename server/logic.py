@@ -16,3 +16,7 @@ def get_categories() -> list[dict]:
     stmt = select(Category)
     categories = db.session.scalars(stmt).all()
     return CategorySchema(many=True).dump(categories)
+
+def get_item(item_id: int) -> dict:
+    scout = db.get_or_404(Item, item_id)
+    return ItemSchema().dump(scout)

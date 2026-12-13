@@ -37,3 +37,17 @@ def products():
 @main.route("/api/categories")
 def categories():
     return jsonify(get_categories())
+
+@main.get("/product/<int:item_id>")
+def get_product(item_id: int):
+    item = get_item(item_id)
+    return render_template(
+        "item.jinja",
+        item=item,
+        name=item["name"],
+        price=item["price"],
+        description=item["description"],
+        rating=item["rating"],
+        image=item["itemPicture"],
+        category=item["category"]
+    )

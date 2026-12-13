@@ -72,10 +72,10 @@ async function getProducts(categoryId = null) {
 }
 
 function displayProducts(products, category = null) {
-    console.log("Displaying Products");
+    //console.log("Displaying Products");
 
     let productBanner = document.getElementById("productCategory");
-    productBanner.textContent = category ?? "All Products";
+    productBanner.textContent = category ?? "All Products"; // Need to fix this to show Category rather than number. Maybe also include the total number of items in the category
 
     let container = document.getElementById("productList");
     container.innerHTML = "";
@@ -85,7 +85,7 @@ function displayProducts(products, category = null) {
         card.classList.add("column", "is-3", "product-card");
 
         card.addEventListener("click", () => {
-            viewItem(product.Itemid);
+            window.location.href = `${API_URL}/product/${product.Itemid}`; // basically viewItem()
         });
 
         let box = document.createElement("div");
@@ -95,11 +95,15 @@ function displayProducts(products, category = null) {
         wishlist.type = "checkbox";
         wishlist.classList.add("wishListToggle", "is-small");
 
+        wishlist.addEventListener("click", (event) => {
+            event.stopPropagation();
+        });
+
         wishlist.addEventListener("change", () => {
             if (wishlist.checked) {
-                addToWishlist(product.Itemid);
+                addToWishlist(product.id);
             } else {
-                removeFromWishlist(product.Itemid);
+                removeFromWishlist(product.id);
             }
         });
 
@@ -123,7 +127,8 @@ function displayProducts(products, category = null) {
         cartButton.classList.add("button", "is-primary");
         cartButton.textContent = "Add To Cart";
 
-        cartButton.addEventListener("click", () => {
+        cartButton.addEventListener("click", (event) => {
+            event.stopPropagation();
             addToCart(product.Itemid);
         });
 
@@ -140,7 +145,7 @@ async function getCategories() {
 function displayCategories(categories) {
     let container = document.getElementById("categorySelect")
     for (const category of categories) {
-        console.log(category)
+        //console.log(category)
         let column = document.createElement("div");
         column.classList.add("column", "is-4", "category");
         let card = document.createElement("div");
@@ -170,10 +175,6 @@ async function editCart(item_id, num) { } //Change the number of items in the ca
 
 async function sortItems(method) { } // Need to add a sort methodology selector
 
-async function clearCategory() { } // Need to add a button for this
-
-async function viewItem(item_id) { } // Seperate page
-
 async function viewCart() { } // Seperate page
 
 async function viewWishlist() { } // Seperate page (maybe same base as cart?)
@@ -187,6 +188,10 @@ async function init() {
     getProducts();
     const categories = await getCategories();
     displayCategories(categories);
+    const clearCategoryBtn = document.getElementById("clearCategoryBtn");
+    clearCategoryBtn.addEventListener("click", () => {
+        getProducts();
+    });
 }
 
 init();

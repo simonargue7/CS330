@@ -3,7 +3,7 @@
 # routes.py
 
 from flask import Blueprint, render_template, jsonify, request
-from flask_login import current_user
+from flask_login import current_user, login_required
 from .logic import *
 
 
@@ -51,6 +51,20 @@ def get_product(item_id: int):
         image=item["itemPicture"],
         category=item["category"]
     )
+    
+@main.route("/api/cart", methods=["POST"])
+@login_required
+def add_to_cart_route():
+    data = request.get_json()
+    
+    if((not data) or ("item_id" not in data)):
+        return jsonify({"error": "Missing item_id"}), 400 # <-- Error handling (Requirement 6!)
+        
+    item_id = data["item_id"]
+   
+    result = add_to_cart(current_user.id, item_id)  # Call logic function
+    
+    return jsonify(result), 200
     
     
 @main.app_errorhandler(404)

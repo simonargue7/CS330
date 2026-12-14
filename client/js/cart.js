@@ -16,11 +16,23 @@ async function loadCart() {
 
     try {
         const response = await fetch(`${API_BASE_URL}/api/cart`, {
-            credentials: 'include'
+            credentials: 'include',
+            redirect: 'manual'
         });
 
+        /*
         if (response.url.includes("/auth/login")) {
             container.innerHTML = "<p>Please log in to view your cart.</p>";
+            return;
+        }
+        */
+        if ((response.type === 'opaqueredirect') || (response.status === 302) || (response.status === 401)) {
+            container.innerHTML = `
+            <div class="has-text-centered">
+                <h2 class="title is-3">Please log in to view your cart</h2>
+                <a href="${API_BASE_URL}/auth/login" class="button is-primary is-large">Log In with Google</a>
+            </div>
+            `;
             return;
         }
 

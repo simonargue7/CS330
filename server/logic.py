@@ -19,8 +19,8 @@ def get_categories() -> list[dict]:
     return CategorySchema(many=True).dump(categories)
 
 def get_item(item_id: int) -> dict:
-    scout = db.get_or_404(Item, item_id)
-    return ItemSchema().dump(scout)
+    item = db.get_or_404(Item, item_id)
+    return ItemSchema().dump(item)
 
 
 def add_to_cart(user_id: int, item_id: int) -> dict:
@@ -51,3 +51,7 @@ def get_cart_items(user_id: int) -> list[dict]:
             "total": order.item.price * order.count
         })
     return cart
+
+def get_wishlist(user_id: int) -> list[dict]:
+    ...
+

@@ -22,7 +22,8 @@ def get_user():
             "authenticated": True,
             "username": current_user.username,
             "email": current_user.email,
-            "picture": current_user.picture
+            "picture": current_user.picture,
+            "wishlist": current_user.wishlist
         })
     else:
         return jsonify({"authenticated": False})
@@ -31,6 +32,39 @@ def get_user():
 def products():
     category_id = request.args.get("category_id", type=int)
     return jsonify(get_products(category_id))
+
+@main.get("/api/wishlist")
+def get_wishlist():
+    if not current_user.is_authenticated:
+        return jsonify([])
+
+    items = db.session.scalars(
+        db.select(Item).where(Item.Itemid.in_(current_user.wishlist))
+    ).all()
+
+    return jsonify(ItemSchema().dump(items, many=True))
+
+@main.post("/api/wishlist/add/<int:item_id>")
+@login_required
+def add_to_wishlist(item_id: int):
+    db.get_or_404(Item, item_id)
+
+    if item_id not in current_user.wishlist:
+        current_user.wishlist.append(item_id)
+        db.session.commit()
+
+    return jsonify({"success": True})
+
+@main.delete("/api/wishlist/remove/<int:item_id>")
+@login_required
+def remove_from_wishlist(item_id: int):
+    if item_id in current_user.wishlist:
+        current_user.wishlist.remove(item_id)
+        db.session.commit()
+
+    return jsonify({"success": True})
+
+
 
 
 @main.route("/api/categories")

@@ -6,10 +6,11 @@ import csv
 
 from flask_login import UserMixin
 from marshmallow import fields
-from sqlalchemy import ForeignKey
+from sqlalchemy import ForeignKey, JSON
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 import requests
+from sqlalchemy.ext.mutable import MutableList
 
 from . import db, mm
 
@@ -25,6 +26,11 @@ class User(UserMixin, db.Model):
     username: Mapped[str] = mapped_column(nullable=False)
     email: Mapped[str] = mapped_column(unique=True, nullable=False)
     picture: Mapped[str] = mapped_column(nullable=True)
+    wishlist: Mapped[list[int]] = mapped_column(
+        MutableList.as_mutable(JSON),
+        default=list,
+        nullable=False
+    )
 
 
 class ItemList(db.Model):

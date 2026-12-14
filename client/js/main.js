@@ -4,11 +4,12 @@
 
 
 // If we are on Render, use the Render URL. Otherwise, use localhost.
+
 const isProduction = window.location.hostname.includes("onrender.com");
 const API_BASE_URL = isProduction
     ? "https://your-render-backend-url.onrender.com"  //need to change to our render url!
     : "http://127.0.0.1:5000";
-
+let wishlistItems = [];
 
 document.addEventListener("DOMContentLoaded", () => {
     const loginButton = document.getElementById("loginButton");
@@ -92,16 +93,27 @@ function displayProducts(products, category = null) {
         let wishlist = document.createElement("input");
         wishlist.type = "checkbox";
         wishlist.classList.add("wishListToggle", "is-small");
+        wishlist.checked = wishlistItems.some(item => item.Itemid === product.Itemid);
 
         wishlist.addEventListener("click", (event) => {
             event.stopPropagation();
         });
 
-        wishlist.addEventListener("change", () => {
+        wishlist.addEventListener("change", async () => {
             if (wishlist.checked) {
-                addToWishlist(product.id);
+                const result = await addToWishlist(product.Itemid);
+
+                if (result.success) {
+                    wishlistItems.push(product);
+                }
             } else {
-                removeFromWishlist(product.id);
+                const result = await removeFromWishlist(product.Itemid);
+
+                if (result.success) {
+                    wishlistItems = wishlistItems.filter(
+                        item => item.Itemid !== product.Itemid
+                    );
+                }
             }
         });
 
@@ -191,9 +203,35 @@ async function addToCart(item_id) {
 
 // Functionality to implement
 
-async function addToWishlist(item_id) { }
+async function addToWishlist(item_id) {
+    const url = `${API_BASE_URL}/api/wishlist/add/${item_id}`;
+    const response = await fetch(url, {
+        method: "POST",
+        credentials: "include"
+    });
+    return await response.json();
+}
 
-async function removeFromWishlist(item_id) { }
+async function removeFromWishlist(item_id) {
+    const url = `${API_BASE_URL}/api/wishlist/remove/${item_id}`;
+    const response = await fetch(url, {
+        method: "DELETE",
+        credentials: "include"
+    });
+    return await response.json();
+}
+
+async function getWishlist() {
+    const response = await fetch(`${API_BASE_URL}/api/wishlist`, {
+        credentials: "include"
+    });
+
+    if (!response.ok) {
+        throw new Error("Failed to retrieve wishlist");
+    }
+
+    return await response.json();
+}
 
 async function editCart(item_id, num) { } //Change the number of items in the cart, removes at 0
 
@@ -201,7 +239,6 @@ async function sortItems(method) { } // Need to add a sort methodology selector
 
 async function viewCart() { } // Seperate page
 
-async function viewWishlist() { } // Seperate page (maybe same base as cart?)
 
 async function checkOut() { } // Seperate page
 
@@ -209,12 +246,17 @@ async function aboutUs() { } // Funny about the company page when clicking on th
 
 
 async function init() {
+    wishlistItems = await getWishlist();
     getProducts();
     const categories = await getCategories();
     displayCategories(categories);
     const clearCategoryBtn = document.getElementById("clearCategoryBtn");
     clearCategoryBtn.addEventListener("click", () => {
         getProducts();
+    });
+    const wishlistBtn = document.getElementById("wishlistBtn");
+    wishlistBtn.addEventListener("click", () => {
+        displayProducts(wishlistItems, "Wishlist");
     });
 
 

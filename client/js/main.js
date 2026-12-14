@@ -131,6 +131,10 @@ function displayProducts(products, category = null) {
         price.classList.add("subtitle");
         price.textContent = "$" + product.price;
 
+        let rating = document.createElement("p");
+        rating.classList.add("subtitle");
+        rating.textContent = product.rating + "/5.0"
+
         let id = document.createElement("p");
         id.classList.add("subtitle");
         id.textContent = product.Itemid;
@@ -144,7 +148,7 @@ function displayProducts(products, category = null) {
             addToCart(product.Itemid);
         });
 
-        box.append(wishlist, image, name, price, id, cartButton);
+        box.append(wishlist, image, name, price, rating, id, cartButton);
         card.appendChild(box);
         container.appendChild(card);
     }

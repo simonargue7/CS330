@@ -162,8 +162,35 @@ function displayCategories(categories) {
 }
 
 
+async function addToCart(item_id) {
+    try {
+        // Use API_BASE_URL since you defined that at the top of main.js!
+        const response = await fetch(`${API_BASE_URL}/api/cart`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            credentials: 'include', // Sends the session cookie
+            body: JSON.stringify({ item_id: item_id })
+        });
+
+        if (response.ok) {
+            alert("Item successfully added to cart!");
+        } else if (response.status === 401) {
+            // 401 means they aren't logged in
+            alert("You must be logged in to add items to the cart.");
+            window.location.href = `${API_BASE_URL}/auth/login`;
+        } else {
+            alert("Error adding to cart.");
+            console.error("Response status:", response.status);
+        }
+    } catch (error) {
+        console.error("Fetch Error:", error);
+        alert("Network error. Is the Flask server running?");
+    }
+}
+
 // Functionality to implement
-async function addToCart(item_id) { }
 
 async function addToWishlist(item_id) { }
 

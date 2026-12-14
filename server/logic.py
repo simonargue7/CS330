@@ -34,3 +34,20 @@ def add_to_cart(user_id: int, item_id: int) -> dict:
     
     db.session.commit()
     return {"success": True, "message": "Item added to cart"}
+
+def get_cart_items(user_id: int) -> list[dict]:
+    stmt = select(Order).join(Item).where(Order.user_id == user_id)
+    orders = db.session.scalars(stmt).all()
+    
+    cart = []
+    for order in orders:
+        cart.append({
+            "order_id": order.Orderid,
+            "item_id": order.item_id,
+            "name": order.item.name,
+            "price": order.item.price,
+            "image": order.item.itemPicture,
+            "count": order.count,
+            "total": order.item.price * order.count
+        })
+    return cart

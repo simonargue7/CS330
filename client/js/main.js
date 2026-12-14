@@ -184,19 +184,17 @@ async function addToCart(item_id) {
     try {
         const response = await fetch(`${API_BASE_URL}/api/cart`, {
             method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
+            headers: { 'Content-Type': 'application/json' },
             credentials: 'include', // Sends the session cookie
+            redirect: 'manual',
             body: JSON.stringify({ item_id: item_id })
         });
 
-        if (response.ok) {
-            alert("Item successfully added to cart!");
-        } else if (response.status === 401) {
-            // 401 means  aren't logged in
+        if ((response.type === 'opaqueredirect') || (response.status === 302) || (response.status === 401)) { // 401 means  aren't logged in
             alert("You must be logged in to add items to the cart.");
             window.location.href = `${API_BASE_URL}/auth/login`;
+        } else if (response.ok) {
+            alert("Item successfully added to cart!");
         } else {
             alert("Error adding to cart.");
             console.error("Response status:", response.status);
@@ -206,6 +204,7 @@ async function addToCart(item_id) {
         alert("Network error. Is the Flask server running?");
     }
 }
+
 
 async function addToWishlist(item_id) {
     const url = `${API_BASE_URL}/api/wishlist/add/${item_id}`;

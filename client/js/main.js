@@ -1,14 +1,14 @@
 // Final Project
-// 12/13/2026
+// 12/14/2026
 // main.js
 
 
 // If we are on Render, use the Render URL. Otherwise, use localhost.
-
 const isProduction = window.location.hostname.includes("onrender.com");
 const API_BASE_URL = isProduction
     ? "https://your-render-backend-url.onrender.com"  //need to change to our render url!
     : "http://127.0.0.1:5000";
+
 let wishlistItems = [];
 let currentProducts = [];
 
@@ -40,11 +40,9 @@ document.addEventListener("DOMContentLoaded", () => {
             removeAlerts();
 
             // Update the Profile button
-
             if (profileBtn) {
                 //profileBtn.textContent = data.username;
                 profileBtn.innerHTML = `<img src="${data.picture}" alt="Profile" class="profile-pic">`;
-
             }
             profileBtn.addEventListener("click", () => { window.location.href = `${API_BASE_URL}`; }); //allow to got to profile page
         }
@@ -59,6 +57,7 @@ function removeAlerts() {
     }
 }
 
+
 async function getProducts(categoryId = null) {
     let url = `${API_BASE_URL}/api/products`;
 
@@ -71,6 +70,7 @@ async function getProducts(categoryId = null) {
     currentProducts = products
     displayProducts(products, categoryId);
 }
+
 
 function displayProducts(products, category = null) {
     //console.log("Displaying Products");
@@ -207,8 +207,6 @@ async function addToCart(item_id) {
     }
 }
 
-// Functionality to implement
-
 async function addToWishlist(item_id) {
     const url = `${API_BASE_URL}/api/wishlist/add/${item_id}`;
     const response = await fetch(url, {
@@ -218,6 +216,7 @@ async function addToWishlist(item_id) {
     return await response.json();
 }
 
+
 async function removeFromWishlist(item_id) {
     const url = `${API_BASE_URL}/api/wishlist/remove/${item_id}`;
     const response = await fetch(url, {
@@ -226,6 +225,7 @@ async function removeFromWishlist(item_id) {
     });
     return await response.json();
 }
+
 
 async function getWishlist() {
     const response = await fetch(`${API_BASE_URL}/api/wishlist`, {
@@ -238,6 +238,7 @@ async function getWishlist() {
 
     return await response.json();
 }
+
 
 function sortItems(method, order = "asc") {
     switch (method) {
@@ -264,6 +265,7 @@ function sortItems(method, order = "asc") {
 
     displayProducts(currentProducts);
 }
+
 
 async function init() {
     wishlistItems = await getWishlist();

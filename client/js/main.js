@@ -10,6 +10,7 @@ const API_BASE_URL = isProduction
     ? "https://your-render-backend-url.onrender.com"  //need to change to our render url!
     : "http://127.0.0.1:5000";
 let wishlistItems = [];
+let currentProducts = [];
 
 document.addEventListener("DOMContentLoaded", () => {
     const loginButton = document.getElementById("loginButton");
@@ -67,6 +68,7 @@ async function getProducts(categoryId = null) {
 
     const response = await fetch(url);
     const products = await response.json()
+    currentProducts = products
     displayProducts(products, categoryId);
 }
 
@@ -235,10 +237,31 @@ async function getWishlist() {
 
 async function editCart(item_id, num) { } //Change the number of items in the cart, removes at 0
 
-async function sortItems(method) { } // Need to add a sort methodology selector
+function sortItems(method, order = "asc") {
+    switch (method) {
+        case "id":
+            currentProducts.sort((a, b) => a.Itemid - b.Itemid);
+            break;
 
-async function viewCart() { } // Seperate page
+        case "alpha":
+            currentProducts.sort((a, b) => a.name.localeCompare(b.name));
+            break;
 
+        case "rating":
+            currentProducts.sort((a, b) => a.rating - b.rating);
+            break;
+
+        case "price":
+            currentProducts.sort((a, b) => a.price - b.price);
+            break;
+    }
+
+    if (order === "desc") {
+        currentProducts.reverse();
+    }
+
+    displayProducts(currentProducts);
+}
 
 async function checkOut() { } // Seperate page
 
@@ -259,6 +282,14 @@ async function init() {
         displayProducts(wishlistItems, "Wishlist");
     });
 
+    const sortMethods = document.getElementById("sortMethods");
+    const sortOrder = document.getElementById("sortOrder");
+    sortMethods.addEventListener("change", () => {
+        sortItems(sortMethods.value, sortOrder.value);
+    });
+    sortOrder.addEventListener("change", () => {
+        sortItems(sortMethods.value, sortOrder.value);
+    });
 
     // Open the new cart page
     const cartButton = document.getElementById("cartButton");

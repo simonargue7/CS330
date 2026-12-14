@@ -64,6 +64,18 @@
                     <h1 class="title" id="productCategory">Products</h1>
                 </div>
                 <button class="button is-primary" id="wishlistBtn">Wishlist</button>
+                <label for="sortMethods">Sort By:</label>
+                <select name="sortMethods" id="sortMethods">
+                    <option value="id" selected>ID</option>
+                    <option value="alpha">A-z</option>
+                    <option value="rating">Rating</option>
+                    <option value="price">Price</option>
+                </select>
+                <label for="sortOrder">Order:</label>
+                <select id="sortOrder">
+                    <option value="asc">Ascending</option>
+                    <option value="desc">Descending</option>
+                </select>
             </div>
             <div class="columns is-multiline" id="productList">
 

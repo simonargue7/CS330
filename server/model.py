@@ -2,12 +2,8 @@
 # 12/13/2026
 # model.py
 
-import csv
-
 from flask_login import UserMixin
-from marshmallow import fields
 from sqlalchemy import ForeignKey, JSON
-from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 import requests
 from sqlalchemy.ext.mutable import MutableList
@@ -31,18 +27,6 @@ class User(UserMixin, db.Model):
         default=list,
         nullable=False
     )
-
-
-class ItemList(db.Model):
-    __tablename__ = "itemList"
-    
-    ItemListid: Mapped[int] = mapped_column(primary_key=True)
-    numberOfItems: Mapped[int] = mapped_column()
-    totalCost: Mapped[int] = mapped_column()
-    
-    order_id: Mapped[int] = mapped_column(ForeignKey("order.Orderid"))
-    order: Mapped["Order"] = relationship("Order")
-
 class Order(db.Model):
     __tablename__ = "order"
     

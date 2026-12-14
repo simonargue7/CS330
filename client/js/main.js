@@ -235,8 +235,6 @@ async function getWishlist() {
     return await response.json();
 }
 
-async function editCart(item_id, num) { } //Change the number of items in the cart, removes at 0
-
 function sortItems(method, order = "asc") {
     switch (method) {
         case "id":
@@ -262,11 +260,6 @@ function sortItems(method, order = "asc") {
 
     displayProducts(currentProducts);
 }
-
-async function checkOut() { } // Seperate page
-
-async function aboutUs() { } // Funny about the company page when clicking on the logo
-
 
 async function init() {
     wishlistItems = await getWishlist();

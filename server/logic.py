@@ -1,5 +1,5 @@
 # Final Project
-# 12/13/2026
+# 12/14/2026
 # logic.py
 
 from sqlalchemy import select
@@ -51,6 +51,41 @@ def get_cart_items(user_id: int) -> list[dict]:
             "total": order.item.price * order.count
         })
     return cart
+
+
+def update_cart_quantity(user_id: int, order_id: int, new_count: int) -> dict:
+    order = db.session.scalars(select(Order).filter_by(Orderid=order_id, user_id=user_id)).first()
+    if(not order):
+        return {"success": False, "error": "Order not found"}, 404
+    
+    if(new_count <= 0):
+        db.session.delete(order)
+    else:
+        order.count = new_count
+    
+    db.session.commit()
+    return {"success": True}
+
+
+def remove_from_cart(user_id: int, order_id: int) -> dict:
+    order = db.session.scalars(select(Order).filter_by(Orderid=order_id, user_id=user_id)).first()
+    if(not order):
+        return {"success": False, "error": "Order not found"}, 404
+    db.session.delete(order)
+    db.session.commit()
+    return {"success": True}
+
+
+def checkout(user_id: int) -> dict:
+    orders = db.session.scalars(select(Order).filter_by(user_id=user_id)).all()
+    if(not orders):
+        return {"success": False, "error": "Cart is empty"}, 400
+    total = sum(o.item.price * o.count for o in orders)
+    for o in orders:
+        db.session.delete(o)
+    db.session.commit()
+    return {"success": True, "message": f"Checkout complete. Total: ${total:.2f}"}
+
 
 def get_wishlist(user_id: int) -> list[dict]:
     ...

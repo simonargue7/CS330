@@ -88,15 +88,16 @@
                         method: "POST",
                         headers: { "Content-Type": "application/json" },
                         credentials: "include",
+                        redirect: "manual",
                         body: JSON.stringify({ item_id: itemId })
                     });
 
-                    if (res.ok) {
-                        alert("Item successfully added to cart!");
-                        window.location.href = "{{ url_for('auth.transfer', _external=True) }}"; //take user back to homepage!
-                    } else if (res.status === 401) {
+                    if ((res.type === "opaqueredirect") || (res.status === 302) || (res.status === 401)) {
                         alert("You must be logged in to add items to the cart.");
                         window.location.href = "{{ url_for('auth.login', _external=True) }}";
+                    } else if (res.ok) {
+                        alert("Item successfully added to cart!");
+                        window.location.href = "{{ url_for('auth.transfer', _external=True) }}"; //take user back to homepage!
                     } else {
                         alert("Error adding to cart.");
                     }

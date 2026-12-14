@@ -32,7 +32,17 @@ def get_user():
 @main.route("/api/products")
 def products():
     category_id = request.args.get("category_id", type=int)
-    return jsonify(get_products(category_id))
+    search = request.args.get("search", type=str)
+    
+    # Server-side validation
+    if search is not None:
+        search = search.strip()
+        if len(search) < 2:
+            return jsonify({"error": "Search term must be at least 2 characters"}), 400
+        if len(search) > 50:
+            return jsonify({"error": "Search term too long (max 50 characters)"}), 400
+    
+    return jsonify(get_products(category_id, search))
 
 
 @main.get("/api/wishlist")

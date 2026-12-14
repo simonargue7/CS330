@@ -32,6 +32,52 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    const searchForm = document.getElementById("searchForm");
+    if (searchForm) {
+        searchForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const input = document.getElementById("searchInput");
+            const errorMsg = document.getElementById("searchError");
+            const query = input.value.trim();
+
+            if (query.length < 2) {
+                errorMsg.textContent = "Please enter at least 2 characters.";
+                errorMsg.style.display = "block";
+                input.focus();
+                return;
+            }
+            errorMsg.style.display = "none";
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/products?search=${encodeURIComponent(query)}`);
+                if (!response.ok) {
+                    const err = await response.json();
+                    errorMsg.textContent = err.error || "Error searching products.";
+                    errorMsg.style.display = "block";
+                    return;
+                }
+                const products = await response.json();
+                currentProducts = products;
+                displayProducts(products, `Search: "${query}"`);
+            } catch (err) {
+                console.error("Search error:", err);
+                errorMsg.textContent = "Error searching products. Please try again.";
+                errorMsg.style.display = "block";
+            }
+        });
+    }
+
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
+    if (clearSearchBtn) {
+        clearSearchBtn.addEventListener("click", () => {
+            document.getElementById("searchInput").value = "";
+            document.getElementById("searchError").style.display = "none";
+            getProducts();
+        });
+    }
+    // === END NEW ===
+
     // Check if the user is logged in
     fetch(`${API_BASE_URL}/api/me`, {
         credentials: 'include' //This suposidly sends the session cookie across different ports/domains! (so user stays loggged in!)

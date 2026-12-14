@@ -5,11 +5,14 @@
 from sqlalchemy import select
 from .model import *
 
-def get_products(category_id: int | None = None) -> list[dict]:
+def get_products(category_id: int | None = None, search: str | None = None) -> list[dict]:
+    stmt = select(Item)
+    
     if category_id:
-        stmt = select(Item).where(Item.category_id == category_id)
-    else:
-        stmt = select(Item)
+        stmt = stmt.where(Item.category_id == category_id)
+    if search:
+        stmt = stmt.where(Item.name.ilike(f"%{search}%"))
+    
     items = db.session.scalars(stmt).all()
     return ItemSchema(many=True).dump(items)
 

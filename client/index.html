@@ -76,6 +76,21 @@
                     <option value="asc">Ascending</option>
                     <option value="desc">Descending</option>
                 </select>
+                <form id="searchForm" class="mt-4">
+                    <div class="field has-addons">
+                        <div class="control is-expanded">
+                            <input type="text" id="searchInput" class="input" placeholder="Search products..."
+                                minlength="2" maxlength="50">
+                        </div>
+                        <div class="control">
+                            <button type="submit" class="button is-info">Search</button>
+                        </div>
+                        <div class="control">
+                            <button type="button" class="button is-light" id="clearSearchBtn">Clear</button>
+                        </div>
+                    </div>
+                    <p id="searchError" class="help is-danger" style="display:none;"></p>
+                </form>
             </div>
             <div class="columns is-multiline" id="productList">
 

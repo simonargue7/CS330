@@ -93,6 +93,7 @@
 
                     if (res.ok) {
                         alert("Item successfully added to cart!");
+                        window.location.href = "{{ url_for('auth.transfer', _external=True) }}"; //take user back to homepage!
                     } else if (res.status === 401) {
                         alert("You must be logged in to add items to the cart.");
                         window.location.href = "{{ url_for('auth.login', _external=True) }}";

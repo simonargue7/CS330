@@ -6,7 +6,7 @@
 // If we are on Render, use the Render URL. Otherwise, use localhost.
 const isProduction = window.location.hostname.includes("onrender.com");
 const API_BASE_URL = isProduction
-    ? "https://your-render-backend-url.onrender.com"  //need to change to our render url!
+    ? "https://cs330-final-project-2026fa.onrender.com"  //need to change to our render url!
     : "http://127.0.0.1:5000";
 
 let wishlistItems = [];

@@ -11,6 +11,7 @@ const API_BASE_URL = isProduction
 
 let wishlistItems = [];
 let currentProducts = [];
+let currentUser = null;
 
 document.addEventListener("DOMContentLoaded", () => {
     const loginButton = document.getElementById("loginButton");
@@ -83,6 +84,7 @@ document.addEventListener("DOMContentLoaded", () => {
         credentials: 'include' //This suposidly sends the session cookie across different ports/domains! (so user stays loggged in!)
     }).then(response => response.json()).then(data => {
         if (data.authenticated) {
+            currentUser = data;
             removeAlerts();
 
             // Update the Profile button
@@ -148,19 +150,20 @@ function displayProducts(products, category = null) {
         });
 
         wishlist.addEventListener("change", async () => {
+            if (!currentUser) {
+                alert("You must be logged in to use the wishlist.");
+                window.location.href = `${API_BASE_URL}/auth/login`;
+                return;
+            }
             if (wishlist.checked) {
                 const result = await addToWishlist(product.Itemid);
-
                 if (result.success) {
                     wishlistItems.push(product);
                 }
             } else {
                 const result = await removeFromWishlist(product.Itemid);
-
                 if (result.success) {
-                    wishlistItems = wishlistItems.filter(
-                        item => item.Itemid !== product.Itemid
-                    );
+                    wishlistItems = wishlistItems.filter(item => item.Itemid !== product.Itemid);
                 }
             }
         });

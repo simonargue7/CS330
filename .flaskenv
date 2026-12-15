@@ -10,6 +10,7 @@ CLIENT_URL="http://127.0.0.1:5500/index.html"
 
 SESSION_COOKIE_SAMESITE="Lax"
 SESSION_COOKIE_SECURE=False
+FLASK_SESSION_COOKIE_SECURE=True
 
 #python -c import secrets; print(secrets.token_hex(32))
 FLASK_SECRET_KEY="86bdac517a30a36e92cf9d81e9f266cf4dbb2e9c3c431bb168aeef02b14599b6" 

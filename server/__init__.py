@@ -41,8 +41,14 @@ def create_app() -> Flask:
     dotenv.load_dotenv(app_dir / pathlib.Path(".flaskenv"))
     app.config.from_prefixed_env()
     #test cookies on render
-    print("SAMESITE:", app.config.get("SESSION_COOKIE_SAMESITE"))
-    print("SECURE:", app.config.get("SESSION_COOKIE_SECURE"))
+    #print("SAMESITE:", app.config.get("SESSION_COOKIE_SAMESITE"))
+    #print("SECURE:", app.config.get("SESSION_COOKIE_SECURE"))
+    app.config.update(
+        SESSION_COOKIE_SAMESITE="None",
+        SESSION_COOKIE_SECURE=True
+    )
+
+
 
     #This will still load local .env if it exists, but will silently fall back to Renders environment variables if not.
     app.config.from_mapping(dotenv.dotenv_values(app_dir / pathlib.Path(".env")))

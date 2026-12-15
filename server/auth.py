@@ -14,8 +14,9 @@ from .model import User
 
 auth = Blueprint("auth", __name__, url_prefix="/auth")
 
-### TODO: change to render url
-Client_Index_link = "http://127.0.0.1:5500/index.html" #change to render url
+#Client_Index_link = "http://127.0.0.1:5500/index.html" #change to render url
+Client_Index_link = "https://cs330-final-project-client-2026fa.onrender.com" 
+
 
 
 @auth.get("/login")

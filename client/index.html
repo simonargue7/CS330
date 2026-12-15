@@ -7,11 +7,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>We should title this better</title> <!-- Title? -->
-    <!-- <link rel="icon" type="image/png" href="favicon.png"> --> <!-- Icon? -->
+    <title>The Roman Emporium</title> <!-- Title? -->
+    <link rel="icon" type="image/png" href="css/logo.png">
 
     <link rel="stylesheet" href="css/site.css" />
     <script src="js/main.js" defer></script>
+    <script src="https://kit.fontawesome.com/ad5bf6ee92.js" crossorigin="anonymous"></script>
 
 </head>
 
@@ -30,17 +31,19 @@
             <div class="columns">
                 <div class="column is-2" id="logo">
                     <div class="box">
-                        <h1>Logo</h1>
+                        <img class="site-logo" src="css/logo.png" alt="The Roman Emporium logo">
                     </div>
                 </div>
                 <div class="column is-8" id="storeName">
                     <div class="box">
-                        <h1 class="title">Store Name</h1>
+                        <h1 class="title">The Roman Emporium</h1>
                     </div>
                 </div>
                 <div class="column is-1">
                     <div class="box">
-                        <button class="button is-primary" id="cartButton">Cart</button>
+                        <button class="button" id="cartButton" aria-label="Cart" title="Cart">
+                            <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
+                        </button>
                     </div>
                 </div>
                 <div class="column is-1">
@@ -49,8 +52,9 @@
                     </div>
                 </div>
             </div>
-            <div class="columns is-multiline" id="categorySelect">
-
+            <div class="box category-bar">
+                <div class="columns is-multiline" id="categorySelect">
+                </div>
             </div>
         </div>
         </div>
@@ -59,11 +63,13 @@
     <main>
         <div class="container" id="products">
             <div class="column is-12">
-                <div class="box">
-                    <button class="button is-danger" id="clearCategoryBtn">X</button>
+                <div class="box product-heading">
+                    <button class="button is-danger" id="clearCategoryBtn" hidden>X</button>
                     <h1 class="title" id="productCategory">Products</h1>
                 </div>
-                <button class="button is-primary" id="wishlistBtn">Wishlist</button>
+                <button class="button is-primary" id="wishlistBtn" aria-label="Wishlist" title="Wishlist">
+                    <i class="fa-solid fa-heart" aria-hidden="true"></i>
+                </button>
                 <label for="sortMethods">Sort By:</label>
                 <select name="sortMethods" id="sortMethods">
                     <option value="id" selected>ID</option>

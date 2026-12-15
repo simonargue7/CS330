@@ -12,6 +12,7 @@ const API_BASE_URL = isProduction
 let wishlistItems = [];
 let currentProducts = [];
 let currentUser = null;
+let currentProductHeading = "All Products";
 
 document.addEventListener("DOMContentLoaded", () => {
     const loginButton = document.getElementById("loginButton");
@@ -105,8 +106,7 @@ function removeAlerts() {
     }
 }
 
-
-async function getProducts(categoryId = null) {
+async function getProducts(categoryId = null, categoryName = "All Products") {
     let url = `${API_BASE_URL}/api/products`;
 
     if (categoryId !== null) {
@@ -116,15 +116,20 @@ async function getProducts(categoryId = null) {
     const response = await fetch(url);
     const products = await response.json()
     currentProducts = products
-    displayProducts(products, categoryId);
+    currentProductHeading = categoryName;
+    sortItems(
+        document.getElementById("sortMethods").value,
+        document.getElementById("sortOrder").value
+    );
 }
 
-
-function displayProducts(products, category = null) {
+function displayProducts(products, heading = currentProductHeading) {
     //console.log("Displaying Products");
 
     let productBanner = document.getElementById("productCategory");
-    productBanner.textContent = category ?? "All Products"; // Need to fix this to show Category rather than number. Maybe also include the total number of items in the category
+    currentProductHeading = heading;
+    productBanner.textContent = heading;
+    document.getElementById("clearCategoryBtn").hidden = heading === "All Products";
 
     let container = document.getElementById("productList");
     container.innerHTML = "";
@@ -140,9 +145,16 @@ function displayProducts(products, category = null) {
         let box = document.createElement("div");
         box.classList.add("box");
 
+        let wishlistControl = document.createElement("label");
+        wishlistControl.classList.add("wishlist-control");
+        wishlistControl.addEventListener("click", (event) => {
+            event.stopPropagation();
+        });
+
         let wishlist = document.createElement("input");
         wishlist.type = "checkbox";
         wishlist.classList.add("wishListToggle", "is-small");
+        wishlist.setAttribute("aria-label", "Toggle wishlist");
         wishlist.checked = wishlistItems.some(item => item.Itemid === product.Itemid);
 
         wishlist.addEventListener("click", (event) => {
@@ -168,9 +180,23 @@ function displayProducts(products, category = null) {
             }
         });
 
+        let emptyHeart = document.createElement("i");
+        emptyHeart.classList.add("fa-regular", "fa-heart");
+        emptyHeart.setAttribute("aria-hidden", "true");
+
+        let filledHeart = document.createElement("i");
+        filledHeart.classList.add("fa-solid", "fa-heart");
+        filledHeart.setAttribute("aria-hidden", "true");
+
+        wishlistControl.append(wishlist, emptyHeart, filledHeart);
+
         let image = document.createElement("img");
         image.src = product.itemPicture;
         image.alt = product.name;
+
+        let imageContainer = document.createElement("div");
+        imageContainer.classList.add("product-image");
+        imageContainer.append(wishlistControl, image);
 
         let name = document.createElement("h2");
         name.classList.add("subtitle");
@@ -186,7 +212,11 @@ function displayProducts(products, category = null) {
 
         let id = document.createElement("p");
         id.classList.add("subtitle");
-        id.textContent = product.Itemid;
+        id.textContent = "#" + product.Itemid;
+
+        let details = document.createElement("div");
+        details.classList.add("product-details");
+        details.append(price, rating, id);
 
         let cartButton = document.createElement("button");
         cartButton.classList.add("button", "is-primary");
@@ -197,7 +227,7 @@ function displayProducts(products, category = null) {
             addToCart(product.Itemid);
         });
 
-        box.append(wishlist, image, name, price, rating, id, cartButton);
+        box.append(imageContainer, name, details, cartButton);
         card.appendChild(box);
         container.appendChild(card);
     }
@@ -212,17 +242,14 @@ function displayCategories(categories) {
     for (const category of categories) {
         //console.log(category)
         let column = document.createElement("div");
-        column.classList.add("column", "is-4", "category");
-        let card = document.createElement("div");
-        card.classList.add("box");
+        column.classList.add("column", "is-2", "category");
         let button = document.createElement("button");
         button.textContent = category["name"];
-        button.classList.add("is-link");
+        button.classList.add("button");
         button.addEventListener("click", () => {
-            getProducts(category["Categoryid"]);
+            getProducts(category["Categoryid"], category["name"]);
         });
-        card.appendChild(button);
-        column.appendChild(card);
+        column.appendChild(button);
         container.appendChild(column);
     }
 
@@ -329,8 +356,8 @@ async function init() {
         displayProducts(wishlistItems, "Wishlist");
     });
 
-    const sortMethods = document.getElementById("sortMethods");
-    const sortOrder = document.getElementById("sortOrder");
+    let sortMethods = document.getElementById("sortMethods");
+    let sortOrder = document.getElementById("sortOrder");
     sortMethods.addEventListener("change", () => {
         sortItems(sortMethods.value, sortOrder.value);
     });

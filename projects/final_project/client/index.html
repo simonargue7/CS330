@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="">
+<!-- Final Project -->
+<!-- 12/14/2026 -->
+<!-- index.html -->
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Roman Emporium</title> <!-- Title? -->
+    <link rel="icon" type="image/png" href="css/logo.png">
+
+    <link rel="stylesheet" href="css/site.css" />
+    <script src="js/main.js" defer></script>
+    <script src="https://kit.fontawesome.com/ad5bf6ee92.js" crossorigin="anonymous"></script>
+
+</head>
+
+<body>
+    <header class="section">
+        <div class="container" id="alerts">
+            <div class="column is-12">
+                <div class="box">
+                    <h1 class="title"> <button class="button is-danger" id="alertCloseButton">X</button> Welcome to the
+                        server! Please Login to continue <button class="button is-link" id="loginButton">Login</button>
+                    </h1> <!-- Title? -->
+                </div>
+            </div>
+        </div>
+        <div class="container" id="nav">
+            <div class="columns">
+                <div class="column is-2" id="logo">
+                    <div class="box">
+                        <img class="site-logo" src="css/logo.png" alt="The Roman Emporium logo">
+                    </div>
+                </div>
+                <div class="column is-8" id="storeName">
+                    <div class="box">
+                        <h1 class="title">The Roman Emporium</h1>
+                    </div>
+                </div>
+                <div class="column is-1">
+                    <div class="box">
+                        <button class="button" id="cartButton" aria-label="Cart" title="Cart">
+                            <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="column is-1">
+                    <div class="box">
+                        <button class="button is-link" id="profileButton">Profile</button>
+                    </div>
+                </div>
+            </div>
+            <div class="box category-bar">
+                <div class="columns is-multiline" id="categorySelect">
+                </div>
+            </div>
+        </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container" id="products">
+            <div class="column is-12">
+                <div class="box product-heading">
+                    <button class="button is-danger" id="clearCategoryBtn" hidden>X</button>
+                    <h1 class="title" id="productCategory">Products</h1>
+                </div>
+                <button class="button is-primary" id="wishlistBtn" aria-label="Wishlist" title="Wishlist">
+                    <i class="fa-solid fa-heart" aria-hidden="true"></i>
+                </button>
+                <label for="sortMethods">Sort By:</label>
+                <select name="sortMethods" id="sortMethods">
+                    <option value="id" selected>ID</option>
+                    <option value="alpha">A-z</option>
+                    <option value="rating">Rating</option>
+                    <option value="price">Price</option>
+                </select>
+                <label for="sortOrder">Order:</label>
+                <select id="sortOrder">
+                    <option value="asc">Ascending</option>
+                    <option value="desc">Descending</option>
+                </select>
+                <form id="searchForm" class="mt-4">
+                    <div class="field has-addons">
+                        <div class="control is-expanded">
+                            <input type="text" id="searchInput" class="input" placeholder="Search products..."
+                                minlength="2" maxlength="50">
+                        </div>
+                        <div class="control">
+                            <button type="submit" class="button is-info">Search</button>
+                        </div>
+                        <div class="control">
+                            <button type="button" class="button is-light" id="clearSearchBtn">Clear</button>
+                        </div>
+                    </div>
+                    <p id="searchError" class="help is-danger" style="display:none;"></p>
+                </form>
+            </div>
+            <div class="columns is-multiline" id="productList">
+
+            </div>
+        </div>
+    </main>
+</body>
+
+</html>

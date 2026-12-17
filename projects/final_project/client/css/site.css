@@ -1,0 +1,192 @@
+/* 
+// Final Project
+// 12/14/2026
+// site.css
+*/
+
+@import "https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css";
+
+/* dear bulma, please accept my css */
+#categorySelect {
+    margin: 0;
+    flex-wrap: nowrap;
+}
+
+#categorySelect>.category {
+    padding: 0;
+}
+
+#categorySelect .button {
+    width: 100%;
+    min-height: 4rem;
+    font-size: 1.5rem;
+    justify-content: center;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.product-card {
+    display: flex;
+    cursor: pointer;
+}
+
+.product-card .box {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    transition: box-shadow 0.2s ease;
+}
+
+.product-card:hover .box {
+    box-shadow: 0 0.75em 1.5em -0.125em rgba(10, 10, 10, 0.25), 0 0 0 1px rgba(10, 10, 10, 0.05);
+}
+
+.product-image {
+    position: relative;
+}
+
+.product-image .wishlist-control {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.9);
+    cursor: pointer;
+}
+
+.product-image .wishListToggle {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.product-image .wishlist-control .fa-heart {
+    color: #d32752;
+    font-size: 1.25rem;
+    pointer-events: none;
+}
+
+.product-image .wishListToggle:checked~.fa-regular,
+.product-image .wishListToggle:not(:checked)~.fa-solid {
+    display: none;
+}
+
+.product-card img {
+    width: 100%;
+    height: 12rem;
+    object-fit: contain;
+}
+
+.product-details {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.product-details .subtitle {
+    margin-bottom: 0;
+    font-size: 1rem;
+    white-space: nowrap;
+}
+
+.product-card .button {
+    width: 100%;
+    margin-top: auto;
+}
+
+.product-heading {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.product-heading .title {
+    margin-bottom: 0;
+}
+
+.product-heading #clearCategoryBtn[hidden] {
+    display: none;
+}
+
+#nav>.columns:first-child>.column>.box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    text-align: center;
+}
+
+#nav>.columns:first-child h1 {
+    width: 100%;
+}
+
+#nav #logo h1 {
+    font-size: 1.5rem;
+}
+
+.site-logo {
+    display: block;
+    max-width: 100%;
+    max-height: 96px;
+    object-fit: contain;
+}
+
+#nav #cartButton {
+    font-size: 1.25rem;
+}
+
+#profileButton {
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 50% !important;
+    overflow: hidden !important;
+    flex-shrink: 0 !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 60px !important;
+    min-height: 60px !important;
+}
+
+/* The image itself defines the size */
+#profileButton .profile-pic {
+    width: 60px !important;
+    height: 60px !important;
+    object-fit: cover !important;
+    border-radius: 50% !important;
+    margin: 0 !important;
+    display: block;
+}
+
+/* Keep cart button from shrinking */
+#cartButton {
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+/* Nav boxes hug their contents */
+#nav .column .box {
+    display: inline-block;
+    width: auto;
+    padding: 0.5rem;
+}
+
+/* Keep the button columns from being crushed at narrow widths */
+#nav .columns>.column.is-1 {
+    flex-shrink: 0;
+    min-width: 100px;
+}

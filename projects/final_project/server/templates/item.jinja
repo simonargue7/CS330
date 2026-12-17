@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Final Project -->
+<!-- 12/14/2026 -->
+<!-- item.jinja -->
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ name }} | Store Name</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+    <section class="section">
+        <div class="container"> 
+            <!-- Top Navigation -->
+            <div class="level mb-5">
+                <!-- Left side: Back to Store -->
+                <div class="level-left">
+                    <div class="level-item">
+                        <a href='{{ url_for("auth.transfer") }}' class="button is-link is-light">&larr; Back to Store</a>
+                    </div>
+                </div>
+
+                <!-- Right side: Profile / Log In -->
+                <div class="level-right">
+                    <div class="level-item">
+                        {% if current_user.is_authenticated %}
+                            <a href='{{ url_for("main.index") }}' class="button is-success">Profile</a>
+                        {% else %}
+                            <a href='{{ url_for("auth.login") }}' class="button is-info">Log In</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="columns is-vcentered">
+                <!-- Product Image -->
+                <div class="column is-half">
+                    <figure class="image is-4by3">
+                        <img src="{{ image }}" alt="{{ name }}" style="object-fit: contain; background-color: #f5f5f5; border-radius: 8px;">
+                    </figure>
+                </div>
+
+                <!-- Product Details -->
+                <div class="column is-half">
+                    <h1 class="title is-2">{{ name }}</h1>
+                    <h2 class="subtitle is-4 has-text-grey">{{ category.name }}</h2>
+                    
+                    <div class="tags has-addons mb-4">
+                        <span class="tag is-warning is-medium">
+                            <strong>★ {{ rating }}</strong>
+                        </span>
+                        <span class="tag is-light is-medium">Rating</span>
+                    </div>
+
+                    <p class="content is-medium">{{ description }}</p>
+
+                    <hr>
+
+                    <div class="level">
+                        <div class="level-left">
+                            <div class="level-item">
+                                <h2 class="title is-3 has-text-success">${{ price }}</h2>
+                            </div>
+                        </div>
+                        <div class="level-right">
+                            <div class="level-item">
+                                <button class="button is-primary is-large" id="addToCartBtn" data-item-id="{{ item.Itemid }}">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+        <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const btn = document.getElementById("addToCartBtn");
+            if (!btn) return;
+
+            btn.addEventListener("click", async () => {
+                const itemId = parseInt(btn.dataset.itemId, 10);
+
+                try {
+                    const res = await fetch("{{ url_for('main.cart_api', _external=True) }}", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        credentials: "include",
+                        redirect: "manual",
+                        body: JSON.stringify({ item_id: itemId })
+                    });
+
+                    if ((res.type === "opaqueredirect") || (res.status === 302) || (res.status === 401)) {
+                        alert("You must be logged in to add items to the cart.");
+                        window.location.href = "{{ url_for('auth.login', _external=True) }}";
+                    } else if (res.ok) {
+                        alert("Item successfully added to cart!");
+                        window.location.href = "{{ url_for('auth.transfer', _external=True) }}"; //take user back to homepage!
+                    } else {
+                        alert("Error adding to cart.");
+                    }
+                } catch (err) {
+                    console.error(err);
+                    alert("Network error. Is the Flask server running?");
+                }
+            });
+        });
+    </script>
+</body>
+</html>

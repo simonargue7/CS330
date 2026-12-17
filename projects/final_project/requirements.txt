@@ -1,0 +1,10 @@
+Flask
+Flask-Cors
+Flask-Login
+Flask-Marshmallow
+Flask-SQLAlchemy
+marshmallow-sqlalchemy
+oauthlib
+requests
+python-dotenv
+gunicorn
